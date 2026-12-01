@@ -483,6 +483,17 @@ const places = [
     1.858,
     "Calais",
     "Kalė"
+  ],
+  [
+    "Florence",
+    43.7764,
+    11.2479,
+    "Firenze"
+  ],
+  [
+    "Verona",
+    45.4291,
+    10.9823
   ]
 ];
 places.forEach(([name,lat,lon,...aliases])=>[name,...aliases].forEach(a=>CITIES[a.trim().toLowerCase()]={name,lat,lon}));

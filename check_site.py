@@ -24,7 +24,7 @@ try:
   widths=page.evaluate("() => Object.fromEntries(lines.getLayers().filter(l=>l.options.opacity>0).map(l=>[l.options.routeKey,l.options.weight]))")
   assert len(set(widths.values())) > 1, 'Repeated routes should have different widths'
   coverage=page.evaluate("""() => {
-    const surface=trips.filter(t=>['bus','ferry'].includes(t.type));
+    const surface=trips.filter(t=>['bus','ferry','train'].includes(t.type));
     const missing=surface.filter(t=>!window.ROUTES[routeId(t)]);
     const busPaths=lines.getLayers().filter(l=>l.options.routeType==='bus');
     const ferryPaths=lines.getLayers().filter(l=>l.options.routeType==='ferry');
@@ -34,10 +34,27 @@ try:
     return {surfaceTrips:surface.length,bundledRoutes:Object.keys(window.ROUTES).length};
   }""")
   print('Checking surface clicks',flush=True)
-  for kind in ['bus','ferry']:
+  for kind in ['bus','ferry','train']:
    page.evaluate("kind => {lines.getLayers().find(l=>l.options.routeType===kind&&l.options.opacity===0).fire('click')}",kind)
    assert page.locator('#details .trip').count()>0
    assert page.locator('#galleryControls').is_visible()
+  page.evaluate("() => {lines.getLayers().find(l=>l.options.routeKey==='train|Brescia|Orte'&&l.options.opacity===0).fire('click')}")
+  details=page.locator('#details').inner_text()
+  assert 'Florence' in details and 'Verona' in details
+  assert page.evaluate("JSON.stringify(railItinerary({origin:'Orte',destination:'Brescia'}).names)===JSON.stringify(['Orte','Florence','Verona','Brescia'])")
+  assert page.evaluate("JSON.stringify(railItinerary({origin:'Brescia',destination:'Orte'}).names)===JSON.stringify(['Brescia','Verona','Florence','Orte'])")
+  assert page.evaluate("JSON.stringify(ROUTES['train|Brescia|Orte'].points)===JSON.stringify([...ROUTES['train|Orte|Brescia'].points].reverse())")
+  rail=page.evaluate("() => ({points:ROUTES['train|Orte|Brescia'].points,stops:ROUTES['train|Orte|Brescia'].snappedWaypoints})")
+  indices=[]
+  for lat,lon in rail['stops']:
+   i=min(range(len(rail['points'])),key=lambda i:(rail['points'][i][0]-lat)**2+(rail['points'][i][1]-lon)**2)
+   assert (rail['points'][i][0]-lat)**2+(rail['points'][i][1]-lon)**2 < .0001
+   indices.append(i)
+  assert indices==sorted(indices),'Specified stations must be visited in order'
+  page.route('https://routing.openrailrouting.org/route?*',lambda route:route.fulfill(status=200,content_type='application/json',body=json.dumps({'paths':[{'distance':100000,'points':{'coordinates':[[23.904,54.898],[24.5,54.8],[25.2848,54.6702]]}}]})))
+  page.evaluate("routePaths([{type:'train',origin:'Kaunas',destination:'Vilnius'}])")
+  page.wait_for_function("window.ROUTES['train|Kaunas|Vilnius'] !== undefined")
+  assert page.evaluate("routePaths([{type:'train',origin:'Kaunas',destination:'Vilnius'}])[0].length===3")
   print('Checking new route calculation',flush=True)
   page.route('https://valhalla1.openstreetmap.de/**',lambda route: route.fulfill(status=200,content_type='application/json',body=json.dumps({'trip':{'status':0,'summary':{'has_ferry':False,'length':100},'legs':[{'shape':'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI'}]}})))
   page.evaluate("routePaths([{type:'bus',origin:'Kaunas',destination:'Vilnius'}])")
