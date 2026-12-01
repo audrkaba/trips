@@ -1,0 +1,30 @@
+﻿import functools, http.server, threading, json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parent
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+try:
+ with sync_playwright() as p:
+  browser=p.chromium.launch(headless=True, channel="msedge")
+  page=browser.new_page(viewport={'width':1440,'height':1000})
+  errors=[]
+  page.on('pageerror',lambda e: errors.append(str(e)))
+  page.goto(f'http://127.0.0.1:{server.server_port}',wait_until='networkidle')
+  page.wait_for_function('typeof map !== "undefined" && markers.getLayers().length > 0')
+  result=page.evaluate('''() => ({trips:trips.length, unknown:trips.filter(t=>!city(t.origin)||!city(t.destination)), cities:markers.getLayers().length})''')
+  assert not result['unknown'],result
+  page.evaluate("lines.getLayers()[1].fire('click')")
+  assert page.locator('#details .trip').count()>0
+  assert page.locator('#galleryControls').is_visible()
+  page.locator('#year').select_option('2026')
+  assert page.evaluate('visible().every(t=>t.date.startsWith("2026"))')
+  page.locator('#types input[value=flight]').uncheck()
+  assert page.evaluate('visible().every(t=>t.type!=="flight")')
+  page.set_viewport_size({'width':390,'height':844})
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  assert not errors,errors
+  print(json.dumps(result)); print('PASS: route click, filters, mobile layout, no page errors')
+  browser.close()
+finally: server.shutdown()
+
