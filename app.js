@@ -1,4 +1,4 @@
-﻿const kinds={flight:['Skrydžiai','#2563eb'],train:['Traukiniai','#a044c6'],bus:['Autobusai','#df7718'],ferry:['Laivai / keltai','#049b86']};
+const kinds={flight:['Skrydžiai','#2563eb'],train:['Traukiniai','#a044c6'],bus:['Autobusai','#df7718'],ferry:['Laivai / keltai','#049b86']};
 let trips=window.TRIPS,selected=null;const previews={},urls=[];const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const map=L.map('map',{worldCopyJump:true}).setView([51,17],4);L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(map);const lines=L.layerGroup().addTo(map),markers=L.layerGroup().addTo(map);
 function city(n){return CITIES[n.trim().toLowerCase()]}

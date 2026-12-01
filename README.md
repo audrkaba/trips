@@ -1,4 +1,4 @@
-﻿# Kelionių žemėlapis
+# Kelionių žemėlapis
 
 Svetainė: https://audrkaba.github.io/trips/
 
@@ -12,11 +12,11 @@ Naujas vietoves pridėkite į `cities.js`: pavadinimas, platuma, ilguma, galimi 
 
 ## Nuotraukų galerijos
 
-Paspaudus liniją dešinėje rodomas galerijos raktas, pvz. `bus|Kaunas|Ryga`. Sukurkite `photos/` aplanką, įkelkite nuotraukas ir papildykite `photos.js`:
+Paspaudus liniją dešinėje rodomas galerijos raktas, pvz. `bus|Kaunas|Riga`. Sukurkite `photos/` aplanką, įkelkite nuotraukas ir papildykite `photos.js`:
 
 ```js
 window.PHOTOS = {
-  'bus|Kaunas|Ryga': [
+  'bus|Kaunas|Riga': [
     {src: 'photos/ryga-01.jpg', caption: 'Rygoje'},
     {src: 'photos/ryga-02.jpg', caption: 'Kelionės akimirka'}
   ]
