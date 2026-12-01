@@ -21,6 +21,8 @@ try:
   assert page.locator('#details .trip').count()>0
   assert page.locator('#galleryControls').is_visible()
   print('Checking surface coverage',flush=True)
+  widths=page.evaluate("() => Object.fromEntries(lines.getLayers().filter(l=>l.options.opacity>0).map(l=>[l.options.routeKey,l.options.weight]))")
+  assert len(set(widths.values())) > 1, 'Repeated routes should have different widths'
   coverage=page.evaluate("""() => {
     const surface=trips.filter(t=>['bus','ferry'].includes(t.type));
     const missing=surface.filter(t=>!window.ROUTES[routeId(t)]);
@@ -49,6 +51,9 @@ try:
   assert page.evaluate("routePaths([{type:'bus',origin:'Kaunas',destination:'Bath'}]).length===0")
   page.locator('#year').select_option('2026')
   assert page.evaluate('visible().every(t=>t.date.startsWith("2026"))')
+  filtered_widths=page.evaluate("() => Object.fromEntries(lines.getLayers().filter(l=>l.options.opacity>0).map(l=>[l.options.routeKey,l.options.weight]))")
+  assert all(w <= widths[k] for k,w in filtered_widths.items())
+  assert any(w < widths[k] for k,w in filtered_widths.items()), 'Year filter should reduce repeated route widths'
   page.locator('#types input[value=flight]').uncheck()
   assert page.evaluate('visible().every(t=>t.type!=="flight")')
   page.set_viewport_size({'width':390,'height':844})
