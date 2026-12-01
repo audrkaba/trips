@@ -1,4 +1,4 @@
-﻿import functools, http.server, threading, json
+import functools, http.server, threading, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent
@@ -12,6 +12,9 @@ try:
   page.on('pageerror',lambda e: errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{server.server_port}',wait_until='networkidle')
   page.wait_for_function('typeof map !== "undefined" && markers.getLayers().length > 0')
+  page.wait_for_function("document.querySelectorAll('img.leaflet-tile-loaded').length > 0")
+  assert page.evaluate("[...document.querySelectorAll('img.leaflet-tile')].every(i => i.src.startsWith('https://tile.openstreetmap.org/'))")
+  page.screenshot(path=str(root.parent/'temp'/'trips-map-qa.png'))
   result=page.evaluate('''() => ({trips:trips.length, unknown:trips.filter(t=>!city(t.origin)||!city(t.destination)), cities:markers.getLayers().length})''')
   assert not result['unknown'],result
   page.evaluate("lines.getLayers()[1].fire('click')")

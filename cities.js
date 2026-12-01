@@ -13,7 +13,7 @@ const places = [
     23.904
   ],
   [
-    "London ? Heathrow",
+    "London - Heathrow",
     51.47,
     -0.454,
     "London H",
@@ -21,7 +21,7 @@ const places = [
     "Londonas · Heathrow"
   ],
   [
-    "London ? Luton",
+    "London - Luton",
     51.875,
     -0.368,
     "London L",
@@ -29,21 +29,21 @@ const places = [
     "Londonas · Luton"
   ],
   [
-    "London ? Gatwick",
+    "London - Gatwick",
     51.154,
     -0.182,
     "London G",
     "Londonas · Gatwick"
   ],
   [
-    "London ? Stansted",
+    "London - Stansted",
     51.885,
     0.235,
     "London S",
     "Londonas · Stansted"
   ],
   [
-    "Rome ? Fiumicino",
+    "Rome - Fiumicino",
     41.8,
     12.239,
     "Roma F",
@@ -64,7 +64,7 @@ const places = [
     "Frankfurtas"
   ],
   [
-    "Frankfurt ? Hahn",
+    "Frankfurt - Hahn",
     49.95,
     7.264,
     "Frankfurt-Hanh",
@@ -213,7 +213,7 @@ const places = [
     "Viena"
   ],
   [
-    "Milan ? Malpensa",
+    "Milan - Malpensa",
     45.63,
     8.728,
     "Milan M",
@@ -288,7 +288,7 @@ const places = [
     "Lisabona"
   ],
   [
-    "Mallorca ? Palma",
+    "Mallorca - Palma",
     39.57,
     2.65,
     "Mallorka",
@@ -348,7 +348,7 @@ const places = [
     "Maskva"
   ],
   [
-    "Jyv?skyl?",
+    "Jyvaskyla",
     62.242,
     25.747,
     "Jyvaskyla",
