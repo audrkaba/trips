@@ -17,9 +17,36 @@ try:
   page.screenshot(path=str(root.parent/'temp'/'trips-map-qa.png'))
   result=page.evaluate('''() => ({trips:trips.length, unknown:trips.filter(t=>!city(t.origin)||!city(t.destination)), cities:markers.getLayers().length})''')
   assert not result['unknown'],result
-  page.evaluate("lines.getLayers()[1].fire('click')")
+  page.evaluate("() => {lines.getLayers()[1].fire('click')}")
   assert page.locator('#details .trip').count()>0
   assert page.locator('#galleryControls').is_visible()
+  print('Checking surface coverage',flush=True)
+  coverage=page.evaluate("""() => {
+    const surface=trips.filter(t=>['bus','ferry'].includes(t.type));
+    const missing=surface.filter(t=>!window.ROUTES[routeId(t)]);
+    const busPaths=lines.getLayers().filter(l=>l.options.routeType==='bus');
+    const ferryPaths=lines.getLayers().filter(l=>l.options.routeType==='ferry');
+    if(missing.length)throw Error('Missing bundled geometry');
+    if(!busPaths.length||!ferryPaths.length)throw Error('Missing surface routes');
+    for(const t of surface){const p=routePaths([t])[0];if(p!==window.ROUTES[routeId(t)].points)throw Error('Surface route replaced with arc');}
+    return {surfaceTrips:surface.length,bundledRoutes:Object.keys(window.ROUTES).length};
+  }""")
+  print('Checking surface clicks',flush=True)
+  for kind in ['bus','ferry']:
+   page.evaluate("kind => {lines.getLayers().find(l=>l.options.routeType===kind&&l.options.opacity===0).fire('click')}",kind)
+   assert page.locator('#details .trip').count()>0
+   assert page.locator('#galleryControls').is_visible()
+  print('Checking new route calculation',flush=True)
+  page.route('https://valhalla1.openstreetmap.de/**',lambda route: route.fulfill(status=200,content_type='application/json',body=json.dumps({'trip':{'status':0,'summary':{'has_ferry':False,'length':100},'legs':[{'shape':'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI'}]}})))
+  page.evaluate("routePaths([{type:'bus',origin:'Kaunas',destination:'Vilnius'}])")
+  page.wait_for_function("window.ROUTES['bus|Kaunas|Vilnius'] !== undefined")
+  assert page.evaluate("routePaths([{type:'bus',origin:'Kaunas',destination:'Vilnius'}])[0].length > 2")
+  print('Checking route failure',flush=True)
+  page.unroute('https://valhalla1.openstreetmap.de/**')
+  page.route('https://valhalla1.openstreetmap.de/**',lambda route: route.fulfill(status=503,body='Unavailable'))
+  assert page.evaluate("routePaths([{type:'bus',origin:'Kaunas',destination:'Bath'}]).length===0")
+  page.wait_for_function("routeFailures.has('bus|Kaunas|Bath')")
+  assert page.evaluate("routePaths([{type:'bus',origin:'Kaunas',destination:'Bath'}]).length===0")
   page.locator('#year').select_option('2026')
   assert page.evaluate('visible().every(t=>t.date.startsWith("2026"))')
   page.locator('#types input[value=flight]').uncheck()
@@ -27,7 +54,7 @@ try:
   page.set_viewport_size({'width':390,'height':844})
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   assert not errors,errors
-  print(json.dumps(result)); print('PASS: route click, filters, mobile layout, no page errors')
+  print(json.dumps({**result,**coverage})); print('PASS: route click, filters, mobile layout, no page errors')
   browser.close()
 finally: server.shutdown()
 
