@@ -29,12 +29,15 @@ def main():
  def save():out.write_text('window.ROUTES = '+json.dumps(routes,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
  pairs={}
  for t in trips:
-  if t['type']!='bus':continue
-  a,b=cities[t['origin'].lower()],cities[t['destination'].lower()]
-  pairs['bus|'+a['name']+'|'+b['name']]=(a,b)
- for key,(a,b) in sorted(pairs.items()):
+  if t['type'] not in ('bus','car'):continue
+  a,b=cities.get(t['origin'].lower()),cities.get(t['destination'].lower())
+  if not a or not b:
+   print(f'Unresolved place: {t["origin"]} / {t["destination"]}',flush=True);continue
+  pairs[t['type']+'|'+a['name']+'|'+b['name']]=(a,b,t['type'])
+ for key,(a,b,kind) in sorted(pairs.items()):
   if key in routes:continue
-  req={'locations':[{'lat':a['lat'],'lon':a['lon']},{'lat':b['lat'],'lon':b['lon']}],'costing':'bus','costing_options':{'bus':{'shortest':True,'disable_hierarchy_pruning':True,'exclude_ferries':True}},'units':'kilometers'}
+  profile='auto' if kind=='car' else 'bus'
+  req={'locations':[{'lat':a['lat'],'lon':a['lon']},{'lat':b['lat'],'lon':b['lon']}],'costing':profile,'costing_options':{profile:{'shortest':True,'disable_hierarchy_pruning':True,'exclude_ferries':True}},'units':'kilometers'}
   url=ENDPOINT+'?json='+urllib.parse.quote(json.dumps(req,separators=(',',':')))
   data=json.load(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=90))
   trip=data['trip'];assert trip.get('status')==0,data
@@ -43,10 +46,10 @@ def main():
   for leg in trip['legs']:
    decoded=decode(leg['shape']);points.extend(decoded if not points else decoded[1:])
   assert len(points)>2,key
-  routes[key]={'points':points,'distanceKm':trip['summary']['length'],'source':'Valhalla / OpenStreetMap','method':'bus shortest=true, disable_hierarchy_pruning=true, exclude_ferries=true','updatedAt':datetime.now(timezone.utc).isoformat(),'warnings':data.get('warnings',[])}
+  routes[key]={'points':points,'distanceKm':trip['summary']['length'],'source':'Valhalla / OpenStreetMap','method':profile+' shortest=true, disable_hierarchy_pruning=true, exclude_ferries=true','updatedAt':datetime.now(timezone.utc).isoformat(),'warnings':data.get('warnings',[])}
   save();print(f'{key}: {len(points)} vertices, {trip["summary"]["length"]} km',flush=True)
   time.sleep(2)
  routes.update(json.loads((ROOT/'ferry_routes.json').read_text(encoding='utf-8')))
  save()
- print(f'Cached {len(pairs)} directed bus routes and 4 directed ferry routes',flush=True)
+ print(f'Cached {len(pairs)} directed road routes and 4 directed ferry routes',flush=True)
 if __name__=='__main__':main()

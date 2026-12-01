@@ -21,10 +21,15 @@ try:
   assert page.locator('#details .trip').count()>0
   assert page.locator('#galleryControls').is_visible()
   print('Checking surface coverage',flush=True)
+  assert page.locator('#types input[value=car]').count()==1
+  assert page.evaluate("parseJourneyDate('2001-07-').date==='2001-07' && parseJourneyDate('2012-').date==='2012'")
+  assert page.evaluate("trips.filter(t=>t.type==='car').length===2")
+  assert page.evaluate("correctTripType('Riimni','San Marino','train')==='bus' && correctTripType('Comaccio','Ferrara','train')==='bus'")
+  assert page.evaluate("trips.some(t=>t.datePrecision==='month') && trips.some(t=>t.datePrecision==='year')")
   widths=page.evaluate("() => Object.fromEntries(lines.getLayers().filter(l=>l.options.opacity>0).map(l=>[l.options.routeKey,l.options.weight]))")
   assert len(set(widths.values())) > 1, 'Repeated routes should have different widths'
   coverage=page.evaluate("""() => {
-    const surface=trips.filter(t=>['bus','ferry','train'].includes(t.type));
+    const surface=trips.filter(t=>['bus','car','ferry','train'].includes(t.type)&&city(t.origin)&&city(t.destination)&&!(t.type==='train'&&railBlocked(t)));
     const missing=surface.filter(t=>!window.ROUTES[routeId(t)]);
     const busPaths=lines.getLayers().filter(l=>l.options.routeType==='bus');
     const ferryPaths=lines.getLayers().filter(l=>l.options.routeType==='ferry');
@@ -34,7 +39,7 @@ try:
     return {surfaceTrips:surface.length,bundledRoutes:Object.keys(window.ROUTES).length};
   }""")
   print('Checking surface clicks',flush=True)
-  for kind in ['bus','ferry','train']:
+  for kind in ['bus','car','ferry','train']:
    page.evaluate("kind => {lines.getLayers().find(l=>l.options.routeType===kind&&l.options.opacity===0).fire('click')}",kind)
    assert page.locator('#details .trip').count()>0
    assert page.locator('#galleryControls').is_visible()
@@ -75,6 +80,24 @@ try:
   assert page.evaluate('visible().every(t=>t.type!=="flight")')
   page.set_viewport_size({'width':390,'height':844})
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  import openpyxl
+  from datetime import datetime
+  expected=page.evaluate("JSON.stringify(trips.map(t=>[t.origin,t.destination,t.date,t.datePrecision,t.type]).sort())")
+  source=json.loads((root/'data.js').read_text(encoding='utf-8').split(' = ',1)[1].strip().rstrip(';'))
+  workbook=openpyxl.Workbook();sheet=workbook.active
+  sheet.cell(1,1,'Flights');sheet.cell(2,1,'From')
+  columns={'flight':1,'train':5,'bus':9,'ferry':13,'car':17}
+  for i,t in enumerate(source,3):
+   col=columns[t.get('sourceType',t['type'])]
+   sheet.cell(i,col,t['origin']);sheet.cell(i,col+1,t['destination'])
+   value=datetime.fromisoformat(t['date']) if t['datePrecision']=='day' else t['date']+'-'
+   sheet.cell(i,col+2,value)
+  fixture=root.parent/'temp'/'trips-import-qa.xlsx';workbook.save(fixture)
+  page.locator('#excel').set_input_files(str(fixture))
+  page.wait_for_function("document.getElementById('message').textContent.startsWith('Excel')")
+  actual=page.evaluate("JSON.stringify(trips.map(t=>[t.origin,t.destination,t.date,t.datePrecision,t.type]).sort())")
+  if actual!=expected:print('Roundtrip rows expected/actual:',len(json.loads(expected)),len(json.loads(actual)),flush=True)
+  assert actual==expected,'Browser Excel import must preserve partial dates, car types and confirmed corrections'
   assert not errors,errors
   print(json.dumps({**result,**coverage})); print('PASS: route click, filters, mobile layout, no page errors')
   browser.close()

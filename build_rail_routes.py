@@ -30,6 +30,8 @@ def main():
   save();print(f'{id}: {len(points)} vertices, {path["distance"]/1000:.1f} km via {via}',flush=True);time.sleep(2)
   return routes[id]
  for a,b in pairs:
+  if any({a,b}==set(pair) for pair in config.get('pendingConnections',[])):
+   print(f'Pending transport confirmation: {a} / {b}',flush=True);continue
   forward=ensure(a,b);reverse_id='train|'+b+'|'+a
   reverse_via,reverse_transfers=itinerary(config,b,a);reverse_names=[b,*reverse_via,a]
   if reverse_names==forward['itinerary'][::-1]:

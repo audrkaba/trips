@@ -488,12 +488,197 @@ const places = [
     "Florence",
     43.7764,
     11.2479,
-    "Firenze"
+    "Firenze",
+    "Firence"
   ],
   [
     "Verona",
     45.4291,
     10.9823
+  ],
+  [
+    "Gainesville",
+    29.6516,
+    -82.3248,
+    "Gainsvile"
+  ],
+  [
+    "London",
+    51.5074,
+    -0.1278
+  ],
+  [
+    "Maidstone",
+    51.272,
+    0.522
+  ],
+  [
+    "Glasgow",
+    55.864,
+    -4.251
+  ],
+  [
+    "Stirling",
+    56.116,
+    -3.937
+  ],
+  [
+    "Linlithgow",
+    55.976,
+    -3.603
+  ],
+  [
+    "Paris",
+    48.8566,
+    2.3522
+  ],
+  [
+    "Modena",
+    44.647,
+    10.925
+  ],
+  [
+    "Ferrara",
+    44.835,
+    11.619
+  ],
+  [
+    "Comacchio",
+    44.694,
+    12.182,
+    "Comaccio"
+  ],
+  [
+    "Ravenna",
+    44.418,
+    12.203,
+    "Ravena"
+  ],
+  [
+    "Rimini",
+    44.0678,
+    12.5695,
+    "Riimni"
+  ],
+  [
+    "San Marino",
+    43.9367,
+    12.4464
+  ],
+  [
+    "Folkestone",
+    51.081,
+    1.169,
+    "Folkstone"
+  ],
+  [
+    "Brighton",
+    50.822,
+    -0.137
+  ],
+  [
+    "Tonbridge",
+    51.195,
+    0.274
+  ],
+  [
+    "Rochester",
+    51.388,
+    0.506
+  ],
+  [
+    "Blackness",
+    55.9993,
+    -3.5215
+  ],
+  [
+    "Portobello",
+    55.953,
+    -3.113,
+    "Portobelo"
+  ],
+  [
+    "North Berwick",
+    56.058,
+    -2.72
+  ],
+  [
+    "Tantallon Castle",
+    56.0564,
+    -2.6522
+  ],
+  [
+    "Livorno",
+    43.5485,
+    10.3106
+  ],
+  [
+    "Lucca",
+    43.843,
+    10.502,
+    "Luca"
+  ],
+  [
+    "Syracuse",
+    37.075,
+    15.2866,
+    "Syracusa"
+  ],
+  [
+    "Taormina",
+    37.851,
+    15.286
+  ],
+  [
+    "Krka National Park",
+    43.8016,
+    15.9687,
+    "Krka"
+  ],
+  [
+    "Plitvice Lakes National Park",
+    44.905,
+    15.61,
+    "Plitvice"
+  ],
+  [
+    "Roslin",
+    55.858,
+    -3.161,
+    "Rosvel",
+    "Rosslyn"
+  ],
+  [
+    "Heidelberg",
+    49.3988,
+    8.6724
+  ],
+  [
+    "Strasbourg",
+    48.5839,
+    7.7455
+  ],
+  [
+    "Basel",
+    47.5596,
+    7.5886
+  ],
+  [
+    "Baden-Baden",
+    48.7606,
+    8.2398,
+    "Baden Baden"
+  ],
+  [
+    "Freiburg im Breisgau",
+    47.999,
+    7.8421,
+    "Freiburg im Briesgau"
+  ],
+  [
+    "Bretten",
+    49.0369,
+    8.7075
   ]
 ];
 places.forEach(([name,lat,lon,...aliases])=>[name,...aliases].forEach(a=>CITIES[a.trim().toLowerCase()]={name,lat,lon}));

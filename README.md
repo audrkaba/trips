@@ -4,7 +4,7 @@ Svetainė: https://audrkaba.github.io/trips/
 
 ## Kelionių papildymas
 
-Pildykite esamą Excel failą išlaikydami keturias trijų stulpelių grupes: A–C skrydžiai, E–G traukiniai, I–K autobusai, M–O laivai / keltai. Pirmos dvi eilutės yra antraštės. Kiekviena eilutė yra viena atkarpa su tikra Excel data.
+Pildykite esamą Excel failą išlaikydami grupes: A–C skrydžiai, E–G traukiniai, I–K autobusai, M–O laivai / keltai, Q–S automobiliai. Pirmos dvi eilutės yra antraštės. Kiekviena eilutė yra viena atkarpa; galima nurodyti visą datą, tik metus ir mėnesį arba tik metus.
 
 Vykdykite `python -X utf8 export_data.py "kelias/kelioniu sarasas.xlsx"`, tada įkelkite pakeistą `data.js` į GitHub. GitHub Pages paskelbs atnaujinimą. Mygtukas „Atnaujinti iš Excel“ skirtas greitai peržiūrai; jis nepakeičia paskelbtų duomenų.
 
@@ -30,9 +30,9 @@ Svetainė ir jos duomenys yra vieši. Excel originalas neskelbiamas. Žemėlapio
 
 ## Road and sea paths
 
-Bus journeys follow the OpenStreetMap road network using Valhalla bus routing with `shortest: true`, `disable_hierarchy_pruning: true` and `exclude_ferries: true`. Distance is the optimization criterion, rather than journey time. Routing respects available road-network restrictions; hierarchy limits imposed by the routing server can affect global optimality over long distances. Each direction is calculated separately to respect one-way streets.
+Bus and car journeys follow the OpenStreetMap road network using the corresponding Valhalla bus or auto profile with `shortest: true`, `disable_hierarchy_pruning: true` and `exclude_ferries: true`. Distance is the optimization criterion, rather than journey time. Routing respects available road-network restrictions; hierarchy limits imposed by the routing server can affect global optimality over long distances. Each direction is calculated separately to respect one-way streets.
 
-`routes.js` bundles 25 directed bus paths and four directed ferry paths. Existing journeys render without contacting a routing API. Run `python -X utf8 build_routes.py` after adding cities and exporting a new spreadsheet to add missing bus paths to the bundle. Successful existing results are reused. Delete a specific cache entry before recalculating it when necessary.
+`routes.js` bundles directed road paths for buses and cars, railway paths, and mapped ferry paths. Existing journeys render without contacting a routing API. Run `python -X utf8 build_routes.py` after adding cities and exporting a new spreadsheet to add missing bus paths to the bundle. Successful existing results are reused. Delete a specific cache entry before recalculating it when necessary.
 
 A newly imported bus pair without bundled geometry is calculated on demand and cached in that browser. Until successful, no invented arc is drawn. If routing fails, a status message is shown. A missing ferry path must be added explicitly to `ferry_routes.json` and bundled by `build_routes.py`; the site does not invent a sea route.
 
@@ -50,7 +50,7 @@ Map data and route geometry: copyright OpenStreetMap contributors, ODbL: https:/
 
 ## Railway routes and specified transfers
 
-Railways use OpenRailRouting (OpenStreetMap tracks, `non_tgv` railway profile), with 12 connections cached in both directions. These are track-network reconstructions, not verified historical train schedules. The endpoints use representative stations listed in `rail_config.js`. Station names were not supplied in the spreadsheet, so exact historical platforms and city terminals are not asserted.
+Railways use OpenRailRouting (OpenStreetMap tracks, `non_tgv` railway profile), with railway connections cached in both directions. These are track-network reconstructions, not verified historical train schedules. The endpoints use representative stations listed in `rail_config.js`. Station names were not supplied in the spreadsheet, so exact historical platforms and city terminals are not asserted.
 
 `rail_config.js` preserves user-specified intermediate cities and transfers. Orte to Brescia is routed as Orte -> Florence -> Verona -> Brescia, with a transfer in Verona. The return is automatically Brescia -> Verona -> Florence -> Orte. Florence and Verona are visible on the map when this route is shown. Full itineraries and transfer details appear only after clicking the line.
 
@@ -60,3 +60,20 @@ After exporting updated trips, run `python -X utf8 build_rail_routes.py` and pub
 
 Railway engine: https://github.com/geofabrik/OpenRailRouting
 Routing service: https://routing.openrailrouting.org/
+
+
+## Spreadsheet updates, cars and date precision
+
+The fifth group Q-S (`Automobilis`) imports as `car`, displayed in coral pink with its own filter. Cars follow shortest road-network paths using Valhalla `auto` costing. Both export and browser import accept native Excel dates, ISO full dates, year-month values such as `2001-07-`, and year-only values such as `2012-`. Trailing separators are removed; unknown months or days remain unknown. Popups explicitly identify missing date components, and year filters work at every precision.
+
+`trip_rules.js` preserves user-confirmed transport corrections on every import. Ferrara-Comacchio and Rimini-San Marino are buses in both directions even when left under the train heading in Excel. The export retains the original type in `sourceType` where corrected; the source workbook is not modified. The browser preview applies the same rules. `Rosvel` is mapped to Roslin as confirmed by the user. Original workbook place strings remain in the data; map labels use English names.
+
+Park destinations use representative visitor-access coordinates, not a confirmed historical entrance or exact bus stop. Generic London and Paris entries refer to the city; an unspecified airport is not invented.
+
+Update sequence (run sequentially because route builders share the geometry cache):
+
+1. `python -X utf8 export_data.py`
+2. Add any new city aliases / coordinates and railway station coordinates.
+3. `python -X utf8 build_routes.py`
+4. `python -X utf8 build_rail_routes.py`
+5. Publish the changed data, geometry and configuration files to GitHub.
