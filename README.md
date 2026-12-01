@@ -77,3 +77,10 @@ Update sequence (run sequentially because route builders share the geometry cach
 3. `python -X utf8 build_routes.py`
 4. `python -X utf8 build_rail_routes.py`
 5. Publish the changed data, geometry and configuration files to GitHub.
+
+
+## Specified road waypoints
+
+`road_config.js` preserves user-specified intermediate cities for bus and car journeys. Karlsruhe to Frankfurt - Hahn is routed through Mainz in both directions. Each direction is calculated separately on the road network, honoring one-way streets. Mainz is displayed as an intermediate city; a transfer is not asserted.
+
+A direct override (`type`, `from`, `to`, `via`) takes precedence over a reverse override. If no separate return entry exists, the return uses the same waypoints in reverse order. Changed itineraries invalidate the bundled and browser-local route cache, so an old direct route cannot replace the specified waypoint. Run `build_routes.py` after editing road waypoints, then publish the configuration, geometry and updated script references.

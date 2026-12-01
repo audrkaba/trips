@@ -679,6 +679,11 @@ const places = [
     "Bretten",
     49.0369,
     8.7075
+  ],
+  [
+    "Mainz",
+    49.9929,
+    8.2473
   ]
 ];
 places.forEach(([name,lat,lon,...aliases])=>[name,...aliases].forEach(a=>CITIES[a.trim().toLowerCase()]={name,lat,lon}));

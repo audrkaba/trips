@@ -60,6 +60,17 @@ try:
   page.evaluate("routePaths([{type:'train',origin:'Kaunas',destination:'Vilnius'}])")
   page.wait_for_function("window.ROUTES['train|Kaunas|Vilnius'] !== undefined")
   assert page.evaluate("routePaths([{type:'train',origin:'Kaunas',destination:'Vilnius'}])[0].length===3")
+  for origin,destination in [('Karsruhe','Frankfurt-Hanh'),('Frankfurt-Hanh','Karsruhe')]:
+   t={'origin':origin,'destination':destination,'type':'bus'}
+   itinerary=page.evaluate('t=>roadItinerary(t).names',t)
+   assert itinerary[1]=='Mainz' and len(itinerary)==3
+   route=page.evaluate('t=>ROUTES[routeId(t)]',t)
+   assert route['itinerary']==itinerary
+   assert min((lat-49.9929)**2+(lon-8.2473)**2 for lat,lon in route['points']) < .00001,'Road path must pass through Mainz'
+   assert not page.evaluate('t=>roadRouteMatches({points:[[0,0],[1,1],[2,2]]},t)',t),'Old direct-route cache must be rejected'
+  page.evaluate("() => {lines.getLayers().find(l=>l.options.routeKey==='bus|Frankfurt - Hahn|Karlsruhe'&&l.options.opacity===0).fire('click')}")
+  assert 'Mainz' in page.locator('#details').inner_text()
+  assert page.evaluate("markers.getLayers().some(l=>l.getTooltip()?.getContent()==='Mainz')")
   print('Checking new route calculation',flush=True)
   page.route('https://valhalla1.openstreetmap.de/**',lambda route: route.fulfill(status=200,content_type='application/json',body=json.dumps({'trip':{'status':0,'summary':{'has_ferry':False,'length':100},'legs':[{'shape':'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI'}]}})))
   page.evaluate("routePaths([{type:'bus',origin:'Kaunas',destination:'Vilnius'}])")

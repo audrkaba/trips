@@ -1,0 +1,2 @@
+﻿function roadItinerary(t){const from=city(t.origin).name,to=city(t.destination).name;const direct=ROAD_CONFIG.overrides.find(r=>r.type===t.type&&r.from===from&&r.to===to);const reverse=ROAD_CONFIG.overrides.find(r=>r.type===t.type&&r.from===to&&r.to===from);const via=direct?(direct.via||[]):reverse?[...(reverse.via||[])].reverse():[];return {names:[from,...via,to],via,transfers:[]}}
+function roadRouteMatches(route,t){if(!route)return false;const names=roadItinerary(t).names;return route.itinerary?JSON.stringify(route.itinerary)===JSON.stringify(names):names.length===2}
