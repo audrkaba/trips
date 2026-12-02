@@ -24,5 +24,6 @@ window.CITY_PHOTO_NAMES = {
 window.STAY_CORRECTIONS = [
  {country:'France',arrival:'2007',city:'Paris',days:5,period:'2007 m. birželio vidurys (apie 06-17–06-22)',approximate:true},
  {country:'San Marino',arrival:'2010',city:'San Marino',days:1,period:'2010 m. vienadienė išvyka Rimini → San Marino → Rimini',approximate:true},
- {country:'France',arrival:'2010',city:'Strasbourg',days:1,period:'2010 m. vienadienė išvyka Karlsruhe → Strasbourg → Karlsruhe',approximate:true}
+ {country:'France',arrival:'2010',city:'Strasbourg',days:1,period:'2010 m. vienadienė išvyka Karlsruhe → Strasbourg → Karlsruhe',approximate:true},
+ {country:'Switzerland',arrival:'2010',city:'Basel',days:1,period:'2010 m. vienadienė išvyka Karlsruhe → Basel → Karlsruhe',approximate:true}
 ];
