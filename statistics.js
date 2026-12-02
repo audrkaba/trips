@@ -30,6 +30,8 @@ function travelStatistics(source,year=''){
    const end=exit?exactDay(exit.date):null;
    if(year&&!(entry.date.startsWith(year)||(end!==null&&start<=Date.parse(year+'-12-31T00:00:00Z')/86400000&&end>=Date.parse(year+'-01-01T00:00:00Z')/86400000)))return;
    const r=row(country);r.visits++;
+   const correction=(window.STAY_CORRECTIONS||[]).find(c=>c.country===country&&c.arrival===entry.date&&c.city===photoCityName(entry.name));
+   if(correction&&(start===null||end===null)){r.days+=correction.days;r.stays.push({arrival:entry.date,departure:null,confirmedDays:correction.days,period:correction.period});return}
    if(start===null||end===null){r.unknown++;r.stays.push({arrival:entry.date,departure:null});return}
    const low=year?Math.max(start,Date.parse(year+'-01-01T00:00:00Z')/86400000):start,high=year?Math.min(end,Date.parse(year+'-12-31T00:00:00Z')/86400000):end;
    r.stays.push({arrival:entry.date,departure:exit.date,start:low,end:high});

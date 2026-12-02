@@ -20,3 +20,7 @@ window.CITY_PHOTO_NAMES = {
  'London - Heathrow':'London','London - Luton':'London','London - Gatwick':'London','London - Stansted':'London',
  'Rome - Fiumicino':'Rome','Milan - Malpensa':'Milan'
 };
+// Confirmed durations do not imply exact arrival/departure dates.
+window.STAY_CORRECTIONS = [
+ {country:'France',arrival:'2007',city:'Paris',days:5,period:'2007 m. birželio vidurys (apie 06-17–06-22)',approximate:true}
+];
