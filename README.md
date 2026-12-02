@@ -12,18 +12,26 @@ Naujas vietoves pridėkite į `cities.js`: pavadinimas, platuma, ilguma, galimi 
 
 ## Nuotraukų galerijos
 
-Paspaudus liniją dešinėje rodomas galerijos raktas, pvz. `bus|Kaunas|Riga`. Sukurkite `photos/` aplanką, įkelkite nuotraukas ir papildykite `photos.js`:
+Paspauskite miesto tašką žemėlapyje arba miesto mygtuką statistikoje / maršruto detalėse. Galerija susieta su miestu, nepriklausomai nuo transporto ir kelionės datos. `photos.js` raktai yra angliški miestų pavadinimai:
 
 ```js
-window.PHOTOS = {
-  'bus|Kaunas|Riga': [
-    {src: 'photos/ryga-01.jpg', caption: 'Rygoje'},
-    {src: 'photos/ryga-02.jpg', caption: 'Kelionės akimirka'}
+window.CITY_PHOTOS = {
+  'Rome': [
+    {src: 'photos/rome-01.jpg', caption: 'Romoje'},
+    {src: 'photos/rome-02.jpg', caption: 'Kelionės akimirka'}
   ]
 };
 ```
 
-Galerija susieta su transporto tipu ir abiem maršruto galais; datos rodomos kartu. Nuotraukų tvarka atitinka masyvo tvarką. Įkėlus failus ir `photos.js` į GitHub, galeriją matys visi svetainės lankytojai. Mygtukas „Pridėti nuotraukų peržiūrai“ rodo vietinius failus tik iki puslapio uždarymo ar perkrovimo; jis neįkelia nuotraukų į GitHub.
+Sukurkite `photos/` aplanką, įkelkite nuotraukas ir papildykite `photos.js`. Nuotraukų tvarka atitinka masyvo tvarką. London oro uostai naudoja bendrą `London` galeriją, Rome–Fiumicino – `Rome`, Milan–Malpensa – `Milan`; taisyklės yra `country_config.js`. Paspaudus liniją toliau rodomos maršruto datos ir miestų pasirinkimas.
+
+Įkėlus failus ir `photos.js` į GitHub, galeriją matys visi lankytojai. „Pridėti nuotraukų peržiūrai“ rodo vietinius failus tik iki puslapio uždarymo ar perkrovimo; jis neįkelia nuotraukų į GitHub.
+
+## Šalių statistika
+
+Puslapio apačioje pateikiama preliminari šalių / teritorijų statistika. Šalys vietovėms priskiriamos `country_config.js`; naujai vietovei papildykite ir šį failą. Apsilankymai skaičiuojami pagal tarpvalstybinių atkarpų atvykimus. Vidaus atkarpos nekuria papildomų šalies apsilankymų. Oro persėdimu laikomas tikslia data užfiksuotas atvykimas ir išvykimas lėktuvu tame pačiame mieste tą pačią dieną, kai nėra kito transporto įrašų tame mieste tą dieną. Toks persėdimas neįtraukiamas į apsilankymus ir dienas. Maršruto tarpiniai taškai be atskiro kelionės įrašo neįtraukiami.
+
+Dienos skaičiuojamos tarp užfiksuoto atvykimo ir artimiausio galimo išvykimo į kitą šalį, įskaitant abi datas. Kelis kartus per dieną kertant sieną ta pati kalendorinė diena šalyje skaičiuojama vieną kartą. Metų filtras apkerpa intervalus; transporto filtrai lentelės nekeičia, kad nepradingtų atvykimai ar išvykimai. Nepilnos datos, neužbaigti intervalai ir šalys be užfiksuoto atvykimo pažymimi kaip nežinomi. Trūkstami kelionės įrašai gali pakeisti rezultatus; namuose tarp kelionių praleistos dienos taip pat patenka į šalies užfiksuotus intervalus. Tai kalendorinių dienų, o ne nakvynių ar turizmo statistika.
 
 Svetainė ir jos duomenys yra vieši. Excel originalas neskelbiamas. Žemėlapio plytelės ir bibliotekos įkeliamos iš išorinių paslaugų; reikalingas internetas.
 

@@ -1,2 +1,3 @@
-// Maršruto raktas rodomas pasirinktos linijos apačioje. Naudokite santykinius failų adresus.
-window.PHOTOS = {};
+﻿// Keys are canonical English CITY names, independent of route or transport.
+// Example: 'Rome': [{src:'photos/rome-01.jpg', caption:'Rome'}]
+window.CITY_PHOTOS = {};

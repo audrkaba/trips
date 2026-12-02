@@ -19,7 +19,35 @@ try:
   assert not result['unknown'],result
   page.evaluate("() => {lines.getLayers()[1].fire('click')}")
   assert page.locator('#details .trip').count()>0
+  assert page.locator('#galleryControls').is_hidden()
+  print('Checking country statistics and city galleries',flush=True)
+  assert page.locator('#statisticsBody tr').count()>20
+  assert page.evaluate("Object.values(CITIES).every(c=>countryForPlace[c.name])"),'Every mapped place needs a country'
+  page.evaluate("() => {markers.getLayers().find(l=>l.getTooltip()?.getContent()==='Rome').fire('click')}")
   assert page.locator('#galleryControls').is_visible()
+  assert page.locator('#routeTitle').inner_text()=='Rome'
+  assert page.evaluate("selectedCity==='Rome' && selected===null && photoCityName('Roma F')==='Rome'")
+  page.evaluate("() => {window.CITY_PHOTOS.Rome=[{src:'data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"/>',caption:'Rome city photo'}];selectCity('Rome - Fiumicino')}")
+  assert page.locator('#gallery figcaption').inner_text()=='Rome city photo'
+  page.evaluate("() => {selectCity('Milan')}")
+  assert page.locator('#gallery img').count()==0
+  page.evaluate("() => {selectCity('Rome')}")
+  assert page.locator('#gallery img').count()==1
+  stats=page.evaluate("""() => {
+   const t=(origin,destination,date,type='flight')=>({origin,destination,date,type});
+   const source=[t('Vilnius','Rome','2025-01-10'),t('Rome','Bologna','2025-01-11','train'),t('Bologna','Vilnius','2025-01-12'),t('Vilnius','Rome','2025-02-01'),t('Rome','Vilnius','2025-02-01'),t('Vilnius','Warsaw','2025-03-01','bus'),t('Warsaw','Vilnius','2025-03-01','train'),t('Vilnius','Rome','2025-04','flight')];
+   return travelStatistics(source);
+  }""")
+  italy=next(r for r in stats if r['country']=='Italy');poland=next(r for r in stats if r['country']=='Poland')
+  assert italy['visits']==2 and italy['days']==3 and italy['unknown']==1,italy
+  assert poland['visits']==1 and poland['days']==1,poland
+  assert page.evaluate("travelStatistics([{origin:'Vilnius',destination:'Istanbul',date:'2025-03-01',type:'flight'},{origin:'Istanbul',destination:'Ankara',date:'2025-03-01',type:'flight'},{origin:'Ankara',destination:'Vilnius',date:'2025-03-05',type:'flight'}]).find(r=>r.country==='Turkey').days===5"),'Airport transfer within a visited country must preserve the country stay'
+  assert page.evaluate("travelStatistics([{origin:'Vilnius',destination:'Rome',date:'2025-03-01',type:'flight'},{origin:'Rome',destination:'Vilnius',date:'2025-03',type:'flight'},{origin:'Rome',destination:'Vilnius',date:'2025-04-05',type:'flight'}]).find(r=>r.country==='Italy').unknown===1"),'A partial departure date must not be skipped'
+  assert page.evaluate("travelStatistics([{origin:'Vilnius',destination:'Rome',date:'2025-01-01',type:'flight'},{origin:'Vilnius',destination:'Warsaw',date:'2025-01-02',type:'bus'},{origin:'Rome',destination:'Vilnius',date:'2025-04-05',type:'flight'}]).find(r=>r.country==='Italy').unknown===1"),'Missing departures cannot bridge evidence of being in another country'
+  page.locator('#statistics').screenshot(path=str(root.parent/'temp'/'trips-statistics-qa.png'))
+  assert page.evaluate("travelStatistics([{origin:'Vilnius',destination:'London H',date:'2025-03-01',type:'flight'},{origin:'London G',destination:'Rome',date:'2025-03-01',type:'flight'}]).find(r=>r.country==='United Kingdom').visits===0")
+  assert page.evaluate("travelStatistics([{origin:'Vilnius',destination:'Rome',date:'2024-12-30',type:'flight'},{origin:'Rome',destination:'Vilnius',date:'2025-01-02',type:'flight'}],'2025').find(r=>r.country==='Italy').days===2")
+  assert page.evaluate("travelStatistics([{origin:'Vilnius',destination:'Warsaw',date:'2025-03-01',type:'bus'},{origin:'Warsaw',destination:'Vilnius',date:'2025-03-01',type:'bus'},{origin:'Vilnius',destination:'Warsaw',date:'2025-03-01',type:'bus'},{origin:'Warsaw',destination:'Vilnius',date:'2025-03-01',type:'bus'}]).find(r=>r.country==='Poland').days===1")
   print('Checking surface coverage',flush=True)
   assert page.locator('#types input[value=car]').count()==1
   assert page.evaluate("parseJourneyDate('2001-07-').date==='2001-07' && parseJourneyDate('2012-').date==='2012'")
@@ -42,7 +70,7 @@ try:
   for kind in ['bus','car','ferry','train']:
    page.evaluate("kind => {lines.getLayers().find(l=>l.options.routeType===kind&&l.options.opacity===0).fire('click')}",kind)
    assert page.locator('#details .trip').count()>0
-   assert page.locator('#galleryControls').is_visible()
+   assert page.locator('#galleryControls').is_hidden()
   page.evaluate("() => {lines.getLayers().find(l=>l.options.routeKey==='train|Brescia|Orte'&&l.options.opacity===0).fire('click')}")
   details=page.locator('#details').inner_text()
   assert 'Florence' in details and 'Verona' in details
