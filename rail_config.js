@@ -187,6 +187,82 @@ window.RAIL_CONFIG = {
     "Bretten": [
       49.0327,
       8.6965
+    ],
+    "Kaunas": [
+      54.8867,
+      23.9314
+    ],
+    "Sestokai": [
+      54.3609278,
+      23.4440652
+    ],
+    "Naples": [
+      40.8526,
+      14.2722
+    ],
+    "Pompeii": [
+      40.7447,
+      14.4987
+    ],
+    "Ercolano": [
+      40.8076,
+      14.3397
+    ],
+    "Salerno": [
+      40.6746,
+      14.7729
+    ],
+    "Pozzuoli": [
+      40.8272,
+      14.1265
+    ],
+    "Torregaveta": [
+      40.811495,
+      14.0448721
+    ],
+    "Copenhagen": [
+      55.6726,
+      12.5648
+    ],
+    "Malmo": [
+      55.6095,
+      13.0005
+    ],
+    "Hamburg": [
+      53.5528,
+      10.0065
+    ],
+    "Travemunde": [
+      53.9644,
+      10.8757
+    ],
+    "Lubeck": [
+      53.8678,
+      10.6696
+    ],
+    "Cuxhaven": [
+      53.8591,
+      8.7024
+    ],
+    "Bremen": [
+      53.0835,
+      8.8138
+    ],
+    "Kiel": [
+      54.3149,
+      10.1313
+    ],
+    "Schwerin": [
+      53.6336,
+      11.4078
+    ],
+    "London - Luton": [
+      51.8722,
+      -0.3959
+    ],
+    "London - Gatwick": [
+      51.1566,
+      -0.1611
     ]
   },
   "overrides": [
@@ -200,7 +276,35 @@ window.RAIL_CONFIG = {
       "transfers": [
         "Verona"
       ]
+    },
+    {
+      "from": "Vilnius",
+      "to": "Warsaw",
+      "via": [
+        "Kaunas",
+        "Sestokai"
+      ],
+      "transfers": []
     }
   ],
-  "pendingConnections": []
+  "pendingConnections": [],
+  "endpointOverrides": [
+    {
+      "from": "Naples",
+      "to": "Torregaveta",
+      "stations": {
+        "Naples": [
+          40.8469079,
+          14.2453043
+        ]
+      }
+    }
+  ],
+  "profileOverrides": [
+    {
+      "from": "Naples",
+      "to": "Torregaveta",
+      "profile": "all_tracks"
+    }
+  ]
 };

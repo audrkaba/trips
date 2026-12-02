@@ -40,7 +40,8 @@ const places = [
     51.885,
     0.235,
     "London S",
-    "Londonas · Stansted"
+    "Londonas · Stansted",
+    "LondonasS"
   ],
   [
     "Rome - Fiumicino",
@@ -304,7 +305,8 @@ const places = [
     40.852,
     14.268,
     "Napoli",
-    "Neapolis"
+    "Neapolis",
+    "Napolli"
   ],
   [
     "Pisa",
@@ -432,7 +434,8 @@ const places = [
     53.551,
     9.994,
     "Hamburg",
-    "Hamburgas"
+    "Hamburgas",
+    "Hmburgas"
   ],
   [
     "Tartu",
@@ -684,6 +687,190 @@ const places = [
     "Mainz",
     49.9929,
     8.2473
+  ],
+  [
+    "Ischia",
+    40.737,
+    13.947,
+    "Iscia"
+  ],
+  [
+    "Salzburg",
+    47.8095,
+    13.055,
+    "Zalzburg"
+  ],
+  [
+    "Hallstatt",
+    47.5622,
+    13.6493,
+    "Halstad"
+  ],
+  [
+    "Bastei",
+    50.9629,
+    14.0747,
+    "Saksonijos alpes-Bastei",
+    "Saksonijos alpes"
+  ],
+  [
+    "Tisa",
+    50.7867,
+    14.0315,
+    "Tiso",
+    "Tisá"
+  ],
+  [
+    "Cascais",
+    38.6979,
+    -9.4215,
+    "Caxais"
+  ],
+  [
+    "Cabo da Roca",
+    38.7804,
+    -9.4989,
+    "Cabo do roca"
+  ],
+  [
+    "Sintra",
+    38.8029,
+    -9.3817
+  ],
+  [
+    "Ercolano",
+    40.8062,
+    14.348,
+    "Erocolano"
+  ],
+  [
+    "Mount Vesuvius",
+    40.828,
+    14.422,
+    "Vesuvio"
+  ],
+  [
+    "Pompeii",
+    40.7497,
+    14.4989,
+    "Pompei"
+  ],
+  [
+    "Palmse",
+    59.5135,
+    25.954
+  ],
+  [
+    "Mount Etna",
+    37.7005,
+    14.998,
+    "Etna"
+  ],
+  [
+    "Torregaveta",
+    40.811495,
+    14.0448721
+  ],
+  [
+    "Monte di Procida",
+    40.8019,
+    14.0527
+  ],
+  [
+    "Bacoli",
+    40.796,
+    14.079
+  ],
+  [
+    "Baia Castle",
+    40.8175,
+    14.0734,
+    "Castelo di baia"
+  ],
+  [
+    "Pozzuoli",
+    40.823,
+    14.121,
+    "Pozzuol"
+  ],
+  [
+    "Gibraltar",
+    36.1408,
+    -5.3536,
+    "Gibraltaras",
+    "Girbraltaras"
+  ],
+  [
+    "Cordoba",
+    37.8882,
+    -4.7794,
+    "Kordoba"
+  ],
+  [
+    "Caminito del Rey",
+    36.931,
+    -4.801,
+    "camenito del rei"
+  ],
+  [
+    "Malmo",
+    55.605,
+    13.0038,
+    "Malme"
+  ],
+  [
+    "Travemunde",
+    53.9638,
+    10.8734
+  ],
+  [
+    "Lubeck",
+    53.8655,
+    10.6866,
+    "Lubek"
+  ],
+  [
+    "Bremen",
+    53.0793,
+    8.8017
+  ],
+  [
+    "Cuxhaven",
+    53.8593,
+    8.6879
+  ],
+  [
+    "Kiel",
+    54.3233,
+    10.1228
+  ],
+  [
+    "Schwerin",
+    53.6294,
+    11.4148
+  ],
+  [
+    "Porto Garibaldi",
+    44.6775,
+    12.2397,
+    "Porta Garibaldi"
+  ],
+  [
+    "Salerno",
+    40.6824,
+    14.7681
+  ],
+  [
+    "Amalfi",
+    40.634,
+    14.6027
+  ],
+  [
+    "Sestokai",
+    54.3609278,
+    23.4440652,
+    "sestokus",
+    "Šeštokai"
   ]
 ];
 places.forEach(([name,lat,lon,...aliases])=>[name,...aliases].forEach(a=>CITIES[a.trim().toLowerCase()]={name,lat,lon}));

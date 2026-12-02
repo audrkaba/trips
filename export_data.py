@@ -13,7 +13,7 @@ def parse_date(value):
  if re.fullmatch(r'\d{4}-\d{2}-\d{2}',text):datetime.strptime(text,'%Y-%m-%d');return text,'day'
  raise ValueError(f'Unsupported date: {value!r}')
 def export():
- sheet=openpyxl.load_workbook(SOURCE,data_only=True).active;trips=[]
+ sheet=openpyxl.load_workbook(SOURCE,data_only=True).worksheets[0];trips=[]
  city_text=(ROOT/'cities.js').read_text(encoding='utf-8-sig');places=json.loads(city_text.split('const places = ',1)[1].split(';',1)[0]);aliases={alias.lower():r[0] for r in places for alias in [r[0],*r[3:]]}
  rules=json.loads((ROOT/'trip_rules.js').read_text(encoding='utf-8-sig').split('window.TRIP_RULES = ',1)[1].split(';',1)[0])['typeOverrides']
  for rowno,row in enumerate(sheet.iter_rows(min_row=3,values_only=True),3):

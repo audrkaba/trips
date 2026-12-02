@@ -84,3 +84,14 @@ Update sequence (run sequentially because route builders share the geometry cach
 `road_config.js` preserves user-specified intermediate cities for bus and car journeys. Karlsruhe to Frankfurt - Hahn is routed through Mainz in both directions. Each direction is calculated separately on the road network, honoring one-way streets. Mainz is displayed as an intermediate city; a transfer is not asserted.
 
 A direct override (`type`, `from`, `to`, `via`) takes precedence over a reverse override. If no separate return entry exists, the return uses the same waypoints in reverse order. Changed itineraries invalidate the bundled and browser-local route cache, so an old direct route cannot replace the specified waypoint. Run `build_routes.py` after editing road waypoints, then publish the configuration, geometry and updated script references.
+
+
+## Confirmed transit cities and updated Excel workbook
+
+Vilnius-Warsaw railway journeys always pass through Kaunas and Sestokai in both directions. Kaunas-Hamburg bus journeys always pass through Warsaw and Berlin in both directions. These waypoints are stored in the railway and road override files, applied during route generation, and displayed in journey details. Reversal uses the same waypoint sequence in reverse order unless an explicit return override is supplied.
+
+Additional user-confirmed normalization: Halstad = Hallstatt, Tiso = Tisa, Saxon Alps entries in this journey = Bastei, Porta Garibaldi = Porto Garibaldi near Comacchio. Salerno-Amalfi and Comacchio-Porto Garibaldi are buses, in both directions, even if stored under the railway heading in the original spreadsheet.
+
+Naples-Ischia sea paths use mapped OSM ways 179606503 and 287683499. Generic city railway endpoints are representative stations; the Naples-Torregaveta connection uses Montesanto rather than routing from an unrelated Naples terminal. Airport train entries use the connected railway stations and do not imply a continuous railway to the airport gate.
+
+`update_workbook.py --input <source.xlsx> --output <staged.xlsx>` adds `Miestu_pavadinimai` (raw spellings paired with English canonical names) and `Keliones_suvienodintos` (original endpoints, standardized endpoints, date precision, transport corrections and specified transit cities). It preserves the original first worksheet and validates its cell values and number formats after saving. Raw workbooks and validation files remain local; they are not published to GitHub. Export reads the first worksheet so selecting a derived sheet in Excel does not change the import source. Stage the workbook separately and check the original file has not changed before replacing it.

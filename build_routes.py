@@ -55,7 +55,7 @@ def main():
   routes[key]={'points':points,'distanceKm':trip['summary']['length'],'source':'Valhalla / OpenStreetMap','itinerary':names,'method':profile+' shortest=true, disable_hierarchy_pruning=true, exclude_ferries=true','updatedAt':datetime.now(timezone.utc).isoformat(),'warnings':data.get('warnings',[])}
   save();print(f'{key}: {len(points)} vertices, {trip["summary"]["length"]} km',flush=True)
   time.sleep(2)
- routes.update(json.loads((ROOT/'ferry_routes.json').read_text(encoding='utf-8')))
+ ferries=json.loads((ROOT/'ferry_routes.json').read_text(encoding='utf-8'));routes.update(ferries)
  save()
- print(f'Cached {len(pairs)} directed road routes and 4 directed ferry routes',flush=True)
+ print(f'Cached {len(pairs)} directed road routes and {len(ferries)} directed ferry routes',flush=True)
 if __name__=='__main__':main()

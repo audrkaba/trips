@@ -71,6 +71,19 @@ try:
   page.evaluate("() => {lines.getLayers().find(l=>l.options.routeKey==='bus|Frankfurt - Hahn|Karlsruhe'&&l.options.opacity===0).fire('click')}")
   assert 'Mainz' in page.locator('#details').inner_text()
   assert page.evaluate("markers.getLayers().some(l=>l.getTooltip()?.getContent()==='Mainz')")
+  overrides=[({'origin':'Vilnius','destination':'Varsuva','type':'train'},['Vilnius','Kaunas','Sestokai','Warsaw']),({'origin':'Varsuva','destination':'Vilnius','type':'train'},['Warsaw','Sestokai','Kaunas','Vilnius']),({'origin':'Kaunas','destination':'Hamburg','type':'bus'},['Kaunas','Warsaw','Berlin','Hamburg']),({'origin':'Hamburg','destination':'Kaunas','type':'bus'},['Hamburg','Berlin','Warsaw','Kaunas'])]
+  for t,names in overrides:
+   route=page.evaluate('t=>ROUTES[routeId(t)]',t)
+   assert route['itinerary']==names
+   coordinates=page.evaluate("names=>names.map(n=>[city(n).lat,city(n).lon])",names)
+   indices=[]
+   for lat,lon in coordinates[1:-1]:
+    i=min(range(len(route['points'])),key=lambda i:(route['points'][i][0]-lat)**2+(route['points'][i][1]-lon)**2)
+    assert (route['points'][i][0]-lat)**2+(route['points'][i][1]-lon)**2 < .001
+    indices.append(i)
+   assert indices==sorted(indices),'Specified transit cities must occur in journey order'
+  assert page.evaluate("correctTripType('Amalfi','Salerno','train')==='bus' && correctTripType('Comaccio','Porta Garibaldi','train')==='bus'")
+  assert page.evaluate("ROUTES['ferry|Naples|Ischia'].points.length>10 && ROUTES['ferry|Ischia|Naples'].points.length>10")
   print('Checking new route calculation',flush=True)
   page.route('https://valhalla1.openstreetmap.de/**',lambda route: route.fulfill(status=200,content_type='application/json',body=json.dumps({'trip':{'status':0,'summary':{'has_ferry':False,'length':100},'legs':[{'shape':'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI'}]}})))
   page.evaluate("routePaths([{type:'bus',origin:'Kaunas',destination:'Vilnius'}])")
