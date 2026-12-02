@@ -43,5 +43,5 @@ function travelStatistics(source,year=''){
   r.unbounded=r.cities.size>0&&r.visits===0;
   r.cities=[...r.cities].sort();r.transit=[...r.transit].filter(n=>!r.cities.includes(n)).sort();
  });
- return [...rows.values()].filter(r=>r.cities.length||r.transit.length||r.visits).sort((a,b)=>b.visits-a.visits||a.country.localeCompare(b.country));
+ return [...rows.values()].filter(r=>r.country!=='Lithuania'&&(r.cities.length||r.transit.length||r.visits)).sort((a,b)=>b.visits-a.visits||a.country.localeCompare(b.country));
 }
