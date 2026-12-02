@@ -27,3 +27,8 @@ window.STAY_CORRECTIONS = [
  {country:'France',arrival:'2010',city:'Strasbourg',days:1,period:'2010 m. vienadienė išvyka Karlsruhe → Strasbourg → Karlsruhe',approximate:true},
  {country:'Switzerland',arrival:'2010',city:'Basel',days:1,period:'2010 m. vienadienė išvyka Karlsruhe → Basel → Karlsruhe',approximate:true}
 ];
+// Confirmed links: excursion days are unknown, but both legs belong to these stays.
+window.STAY_GROUPS = [
+ {country:'Germany',city:'Frankfurt - Hahn',arrival:'2010-06-19',departure:'2010-07-20',excursions:[{city:'Strasbourg',date:'2010'},{city:'Basel',date:'2010'}]},
+ {country:'Italy',city:'Bologna',arrival:'2010-09-12',departure:'2010-10-10',excursions:[{city:'San Marino',date:'2010'}]}
+];

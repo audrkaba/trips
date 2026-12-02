@@ -12,13 +12,16 @@ function travelStatistics(source,year=''){
  events.forEach((list,name)=>list.filter(e=>!year||e.date.startsWith(year)).forEach(e=>{const r=row(e.country);(isTransit(name,e.date)?r.transit:r.cities).add(name)}));
  const countryTransit=(country,date)=>exactDay(date)!==null&&[...events.entries()].filter(([name,list])=>list.some(e=>e.country===country&&e.date===date)).every(([name])=>isTransit(name,date));
  // Country-border events are evaluated across the complete source before year filtering.
+ const stayGroups=(window.STAY_GROUPS||[]).filter(g=>source.some(t=>t.date===g.arrival&&countryOf(t.origin)!==g.country&&countryOf(t.destination)===g.country&&photoCityName(t.destination)===g.city)&&source.some(t=>t.date===g.departure&&countryOf(t.origin)===g.country&&countryOf(t.destination)!==g.country));
  const borders=new Map();
- source.forEach((t,index)=>{const a=countryOf(t.origin),b=countryOf(t.destination);if(a===b)return;for(const [country,direction,name] of [[a,'out',t.origin],[b,'in',t.destination]]){if(!borders.has(country))borders.set(country,[]);borders.get(country).push({date:t.date,direction,name,index,transit:countryTransit(country,t.date)})}});
+ source.forEach((t,index)=>{const a=countryOf(t.origin),b=countryOf(t.destination);if(a===b)return;for(const [country,direction,name] of [[a,'out',t.origin],[b,'in',t.destination]]){if(!borders.has(country))borders.set(country,[]);borders.get(country).push({date:t.date,direction,name,origin:t.origin,index,transit:countryTransit(country,t.date)})}});
  borders.forEach((list,country)=>{
   const ins=list.filter(e=>e.direction==='in').sort((a,b)=>a.date.localeCompare(b.date)||a.index-b.index),outs=list.filter(e=>e.direction==='out').sort((a,b)=>a.date.localeCompare(b.date)||a.index-b.index),used=new Set();
   ins.forEach((entry,i)=>{
    if(entry.transit)return;
    const start=exactDay(entry.date),next=ins[i+1];
+   const parent=stayGroups.find(g=>g.country===country&&g.arrival===entry.date&&g.city===photoCityName(entry.name));
+   const covered=stayGroups.find(g=>g.country===country&&g.excursions.some(e=>e.date===entry.date&&e.city===photoCityName(entry.origin)));
    // Partial dates cannot establish a precise arrival/departure ordering.
    const candidates=outs.filter(e=>!used.has(e)&&(e.date>=entry.date||entry.date.startsWith(e.date))&&(!next||e.date<=next.date||e.date.startsWith(next.date)));
    const first=candidates[0];
@@ -26,10 +29,14 @@ function travelStatistics(source,year=''){
    let exit=start===null||!first||exactDay(first.date)===null?null:first;
    // A journey entirely elsewhere proves a missing border record; do not bridge that gap.
    if(exit&&source.some(t=>exactDay(t.date)!==null&&t.date>entry.date&&t.date<exit.date&&countryOf(t.origin)!==country&&countryOf(t.destination)!==country))exit=null;
+   if(parent)exit=outs.find(e=>e.date===parent.departure);
    if(exit)used.add(exit);
    const end=exit?exactDay(exit.date):null;
    if(year&&!(entry.date.startsWith(year)||(end!==null&&start<=Date.parse(year+'-12-31T00:00:00Z')/86400000&&end>=Date.parse(year+'-01-01T00:00:00Z')/86400000)))return;
    const r=row(country);r.visits++;
+   // A confirmed same-day outing includes departure and return to the base country.
+   // Its return creates a visit, but no extra calendar days beyond the parent interval.
+   if(covered){r.stays.push({arrival:entry.date,departure:null,coveredByParent:true,parentArrival:covered.arrival,parentDeparture:covered.departure});return}
    const correction=(window.STAY_CORRECTIONS||[]).find(c=>c.country===country&&c.arrival===entry.date&&c.city===photoCityName(entry.name));
    if(correction&&(start===null||end===null)){r.days+=correction.days;r.stays.push({arrival:entry.date,departure:null,confirmedDays:correction.days,period:correction.period});return}
    if(start===null||end===null){r.unknown++;r.stays.push({arrival:entry.date,departure:null});return}

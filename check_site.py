@@ -22,6 +22,12 @@ try:
   assert page.locator('#galleryControls').is_hidden()
   print('Checking country statistics and city galleries',flush=True)
   assert page.locator('#statisticsBody tr').count()>20
+  assert page.evaluate("!travelStatistics(TRIPS).some(r=>r.country==='Lithuania')")
+  assert page.evaluate("travelStatistics(TRIPS,'2010').find(r=>r.country==='Germany').days===32 && travelStatistics(TRIPS,'2010').find(r=>r.country==='Germany').unknown===0")
+  assert page.evaluate("travelStatistics(TRIPS,'2010').find(r=>r.country==='Italy').days===29 && travelStatistics(TRIPS,'2010').find(r=>r.country==='Italy').unknown===0")
+  assert page.evaluate("travelStatistics(TRIPS,'2010').find(r=>r.country==='Germany').visits===3 && travelStatistics(TRIPS,'2010').find(r=>r.country==='Italy').visits===2")
+  assert page.evaluate("TRIPS.filter(t=>t.date==='2010'&&['San Marino','Strasbourg','Basel'].includes(photoCityName(t.origin))).length===3"),'Unknown excursion dates must remain unchanged'
+
   assert page.evaluate("Object.values(CITIES).every(c=>countryForPlace[c.name])"),'Every mapped place needs a country'
   page.evaluate("() => {markers.getLayers().find(l=>l.getTooltip()?.getContent()==='Rome').fire('click')}")
   assert page.locator('#galleryControls').is_visible()
