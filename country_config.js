@@ -1,4 +1,4 @@
-﻿// Country membership uses canonical English place names from cities.js.
+// Country membership uses canonical English place names from cities.js.
 window.COUNTRY_PLACES = {
  'Lithuania':['Vilnius','Kaunas','Sestokai'],
  'United Kingdom':['London','London - Heathrow','London - Luton','London - Gatwick','London - Stansted','Edinburgh','Manchester','Bristol','Bath','Dover','Maidstone','Glasgow','Stirling','Linlithgow','Folkestone','Brighton','Tonbridge','Rochester','Blackness','Portobello','North Berwick','Tantallon Castle','Roslin'],
@@ -22,5 +22,6 @@ window.CITY_PHOTO_NAMES = {
 };
 // Confirmed durations do not imply exact arrival/departure dates.
 window.STAY_CORRECTIONS = [
- {country:'France',arrival:'2007',city:'Paris',days:5,period:'2007 m. birželio vidurys (apie 06-17–06-22)',approximate:true}
+ {country:'France',arrival:'2007',city:'Paris',days:5,period:'2007 m. birželio vidurys (apie 06-17–06-22)',approximate:true},
+ {country:'San Marino',arrival:'2010',city:'San Marino',days:1,period:'2010 m. vienadienė išvyka Rimini → San Marino → Rimini',approximate:true}
 ];
