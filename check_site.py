@@ -23,6 +23,10 @@ try:
   print('Checking country statistics and city galleries',flush=True)
   assert page.locator('#statisticsBody tr').count()>20
   assert page.evaluate("!travelStatistics(TRIPS).some(r=>r.country==='Lithuania')")
+  assert page.evaluate("travelStatistics(TRIPS).every(r=>r.unknown===0)")
+  assert page.evaluate("travelStatistics(TRIPS,'2023').find(r=>r.country==='Poland').days===7 && travelStatistics(TRIPS,'2023').find(r=>r.country==='Poland').cities.join('|')==='Wroclaw'")
+  assert page.evaluate("TRIPS.some(t=>t.origin==='Warsaw'&&t.destination==='Vilnius'&&t.date==='2023-07-01') && !TRIPS.some(t=>t.origin==='Warsaw'&&t.destination==='Vilnius'&&t.date==='2023-06-01')")
+
   assert page.evaluate("travelStatistics(TRIPS,'2010').find(r=>r.country==='Germany').days===32 && travelStatistics(TRIPS,'2010').find(r=>r.country==='Germany').unknown===0")
   assert page.evaluate("travelStatistics(TRIPS,'2010').find(r=>r.country==='Italy').days===29 && travelStatistics(TRIPS,'2010').find(r=>r.country==='Italy').unknown===0")
   assert page.evaluate("travelStatistics(TRIPS,'2010').find(r=>r.country==='Germany').visits===3 && travelStatistics(TRIPS,'2010').find(r=>r.country==='Italy').visits===2")
