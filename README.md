@@ -12,20 +12,25 @@ Naujas vietoves pridėkite į `cities.js`: pavadinimas, platuma, ilguma, galimi 
 
 ## Nuotraukų galerijos
 
-Paspauskite miesto tašką žemėlapyje arba miesto mygtuką statistikoje / maršruto detalėse. Galerija susieta su miestu, nepriklausomai nuo transporto ir kelionės datos. `photos.js` raktai yra angliški miestų pavadinimai:
+Paspauskite miesto tašką žemėlapyje arba miesto mygtuką statistikoje / maršruto detalėse. Dešinėje pasirinkite konkretų apsilankymą. Kiekvienas apsilankymas turi atskirą nuotraukų galeriją, net jeigu miestas tas pats. Persėdimai pažymimi atskirai. London oro uostai priklauso `London`, Rome–Fiumicino – `Rome`, Milan–Malpensa – `Milan` miestui.
+
+Apsilankymo raktas matomas pasirinkto apsilankymo skiltyje „Galerijos duomenys“. Jis sudaromas pagal miestą ir atvykimo įrašą, nepriklauso nuo Excel eilutės numerio. Pridėjus ankstesnių kelionių, esamų raktai nesikeičia. Pakeitus paties atvykimo datą ar maršrutą, atitinkamą galerijos raktą reikia atnaujinti. Vienodiems besidubliuojantiems atvykimo įrašams pridedama atskira žyma.
+
+Sukurkite `photos/` aplanką, įkelkite nuotraukas ir papildykite `photos.js`:
 
 ```js
-window.CITY_PHOTOS = {
-  'Rome': [
-    {src: 'photos/rome-01.jpg', caption: 'Romoje'},
-    {src: 'photos/rome-02.jpg', caption: 'Kelionės akimirka'}
+window.VISIT_PHOTOS = {
+  'Rome|2023-05-03|flight|Vilnius>Rome': [
+    {src: 'photos/rome-2023-01.jpg', caption: 'Romoje, 2023 m.'}
   ]
 };
 ```
 
-Sukurkite `photos/` aplanką, įkelkite nuotraukas ir papildykite `photos.js`. Nuotraukų tvarka atitinka masyvo tvarką. London oro uostai naudoja bendrą `London` galeriją, Rome–Fiumicino – `Rome`, Milan–Malpensa – `Milan`; taisyklės yra `country_config.js`. Paspaudus liniją toliau rodomos maršruto datos ir miestų pasirinkimas.
+Nuotraukų tvarka atitinka masyvo tvarką. Galerijos nesujungiamos tarp apsilankymų. Įkėlus failus ir `photos.js` į GitHub, galeriją matys visi lankytojai. „Pridėti nuotraukų peržiūrai“ priskiria failus tik pasirinktam apsilankymui ir rodo juos iki puslapio uždarymo ar perkrovimo; jis neįkelia nuotraukų į GitHub.
 
-Įkėlus failus ir `photos.js` į GitHub, galeriją matys visi lankytojai. „Pridėti nuotraukų peržiūrai“ rodo vietinius failus tik iki puslapio uždarymo ar perkrovimo; jis neįkelia nuotraukų į GitHub.
+Apsilankymai atkuriami pagal atvykimo ir išvykimo įrašus. Jei datų tikslumo nepakanka keliems apsilankymams susieti, įrašai atskiriami pagal atvykimo maršrutą, neišgalvojant dienų. Kai sąrašas prasideda išvykimu, rodomas apsilankymas su nežinomu atvykimu. Tarpiniai trasos miestai be kelionės įrašo neturi išgalvoto apsilankymo.
+
+Svetainė ir jos duomenys yra vieši. Excel originalas neskelbiamas.
 
 ## Šalių statistika
 

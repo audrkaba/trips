@@ -37,12 +37,41 @@ try:
   assert page.locator('#galleryControls').is_visible()
   assert page.locator('#routeTitle').inner_text()=='Rome'
   assert page.evaluate("selectedCity==='Rome' && selected===null && photoCityName('Roma F')==='Rome'")
-  page.evaluate("() => {window.CITY_PHOTOS.Rome=[{src:'data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"/>',caption:'Rome city photo'}];selectCity('Rome - Fiumicino')}")
+  page.evaluate("() => {window.VISIT_PHOTOS[selectedVisit]=[{src:'data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"/>',caption:'Rome city photo'}];selectCity('Rome - Fiumicino')}")
   assert page.locator('#gallery figcaption').inner_text()=='Rome city photo'
   page.evaluate("() => {selectCity('Milan')}")
   assert page.locator('#gallery img').count()==0
   page.evaluate("() => {selectCity('Rome')}")
   assert page.locator('#gallery img').count()==1
+  print('Checking separate visit galleries',flush=True)
+  assert page.locator('#visitSelect option').count()>1
+  first_visit=page.evaluate('selectedVisit')
+  second_visit=page.evaluate("cityVisits(trips,'Rome').find(v=>v.id!==selectedVisit).id")
+  import base64
+  pixel=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=')
+  page.locator('#photos').set_input_files({'name':'first-visit.png','mimeType':'image/png','buffer':pixel})
+  assert page.locator('#gallery img').count()==2
+  page.locator('#visitSelect').select_option(second_visit)
+  assert page.locator('#gallery img').count()==0,'Another visit to the same city must have a separate gallery'
+  page.locator('#photos').set_input_files({'name':'second-visit.png','mimeType':'image/png','buffer':pixel})
+  assert page.locator('#gallery figcaption').inner_text()=='second-visit.png'
+  page.locator('#visitSelect').select_option(first_visit)
+  assert page.locator('#gallery img').count()==2
+  assert 'second-visit.png' not in page.locator('#gallery').inner_text()
+  page.evaluate("() => {selectCity('Rome - Fiumicino')}")
+  assert page.evaluate('selectedVisit')==first_visit
+  assert page.evaluate("""() => {
+   const t=(origin,destination,date,type='flight')=>({origin,destination,date,type});
+   const data=[t('Vilnius','Rome','2025-01-10'),t('Rome','Vilnius','2025-01-12'),t('Vilnius','Rome','2025-02-01'),t('Rome','Vilnius','2025-02-03')];
+   const original=cityVisits(data,'Rome');
+   const expanded=cityVisits([t('Vilnius','Rome','2000-01-01'),...data].reverse(),'Rome');
+   return original.length===2&&original.every(v=>v.days===3&&expanded.some(x=>x.id===v.id))&&cityVisits(data,'Rome','2025').map(v=>v.id).join()===original.map(v=>v.id).join();
+  }"""),'Visit IDs must survive new earlier trips, row reordering and year filtering'
+  assert page.evaluate("cityVisits([{origin:'Vilnius',destination:'Warsaw',date:'2025-01-01',type:'flight'},{origin:'Warsaw',destination:'Rome',date:'2025-01-01',type:'flight'}],'Warsaw')[0].transit")
+  assert page.evaluate("cityVisits([{origin:'Vilnius',destination:'Rome',date:'2012',type:'flight'},{origin:'Rome',destination:'Vilnius',date:'2012',type:'flight'}],'Rome')[0].days===null"),'Partial dates must not create fabricated days'
+  assert page.evaluate("new Set(cityVisits(trips,'Rome').map(v=>v.id)).size===cityVisits(trips,'Rome').length")
+  page.screenshot(path=str(root.parent/'temp'/'trips-visit-gallery-qa.png'))
+
   stats=page.evaluate("""() => {
    const t=(origin,destination,date,type='flight')=>({origin,destination,date,type});
    const source=[t('Vilnius','Rome','2025-01-10'),t('Rome','Bologna','2025-01-11','train'),t('Bologna','Vilnius','2025-01-12'),t('Vilnius','Rome','2025-02-01'),t('Rome','Vilnius','2025-02-01'),t('Vilnius','Warsaw','2025-03-01','bus'),t('Warsaw','Vilnius','2025-03-01','train'),t('Vilnius','Rome','2025-04','flight')];
