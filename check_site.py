@@ -129,11 +129,25 @@ try:
   page.locator('#year').select_option('')
 
   assert page.evaluate("connectionJourneys([{origin:'Rome',destination:'Milan',date:'2001-06-18',type:'bus'}]).length===0"),'An unrelated same-date record must not create invented airport transfers'
-  assert page.evaluate("connectionJourneys().filter(t=>t.date==='2007').length===4")
-  assert page.evaluate("mapJourneys().filter(t=>t.date==='2007'&&t.connection).every(t=>ROUTES[routeId(t)]?.points.length>2&&railRouteMatches(ROUTES[routeId(t)],t))"),'Paris RER and metro must have bundled track geometry'
+  assert page.evaluate("connectionJourneys().filter(t=>t.date==='2007'&&!t.inferred).length===4")
+  assert page.evaluate("mapJourneys().filter(t=>t.date==='2007'&&t.connection&&!t.inferred).every(t=>ROUTES[routeId(t)]?.points.length>2&&railRouteMatches(ROUTES[routeId(t)],t))"),'Paris RER and metro must have bundled track geometry'
   assert page.evaluate("connectionJourneys().filter(t=>t.date==='2007'&&t.mode==='Metro 11').every(t=>t.profile==='all_tracks'&&t.interchangeCertainty==='tentative'&&ROUTES[routeId(t)].distanceKm>1&&ROUTES[routeId(t)].distanceKm<4)")
   assert page.evaluate("connectionJourneys().filter(t=>t.origin==='Porto Airport (OPO)'&&t.destination==='Porto - Campanha').map(t=>t.date).sort().join() === '2020-02-14,2025-05-12'"),'Both confirmed Porto arrivals must render their metro connection'
   assert page.evaluate("mapJourneys().filter(t=>t.origin==='Porto Airport (OPO)'&&t.type==='train').every(t=>railRouteMatches(ROUTES[routeId(t)],t)&&ROUTES[routeId(t)].distanceKm>12&&ROUTES[routeId(t)].distanceKm<19)")
+  assert page.evaluate("unresolvedAirports().length===0&&unresolvedTransfers().length===0"),'All listed airports and required foreign transfers must be resolved'
+  assert page.evaluate("connectionJourneys().filter(t=>t.inferred).length>200&&visitJourneys().every(t=>!t.inferred)"),'Rule-based transfers must not create artificial visits or photo IDs'
+  assert page.evaluate("TRIPS.filter(t=>t.type==='flight'&&[t.origin,t.destination].includes('Barcelona')).every(t=>city(flightEndpoint(t,t.origin==='Barcelona'?'origin':'destination')).iata==='BCN')")
+  assert page.evaluate("connectionJourneys().some(t=>t.inferred&&t.origin==='London - Luton'&&t.destination==='Luton Airport Parkway'&&t.type==='bus')"),'Luton terminal access must be joined to the original airport-to-airport train'
+  assert page.evaluate("connectionJourneys().filter(t=>t.inferred&&t.date.startsWith('2010')&&[t.origin,t.destination].includes('Bologna Airport (BLQ)')).every(t=>t.type==='bus')")
+  assert page.evaluate("connectionJourneys().filter(t=>t.inferred&&t.date.startsWith('2019')&&[t.origin,t.destination].includes('Bucharest Airport (OTP)')).every(t=>t.type==='bus')")
+  assert page.evaluate("connectionJourneys().some(t=>t.inferred&&t.origin==='Kaunas Airport (KUN)'&&t.type==='bus')&&connectionJourneys().some(t=>t.inferred&&t.destination==='Kaunas Airport (KUN)'&&t.type==='bus')")
+  assert page.evaluate("connectionJourneys().filter(t=>t.inferred&&t.type==='train'&&[t.origin,t.destination].includes('Vilnius Airport (VNO)')).every(t=>ROUTES[routeId(t)].distanceKm<6)")
+  assert page.evaluate("ROUTES['train|Pisa Airport (PSA)|Pisa Centrale'].source.includes('funicular')&&ROUTES['train|Pisa Airport (PSA)|Pisa Centrale'].distanceKm<2"),'PisaMover must follow its own guideway rather than unrelated rail tracks'
+  assert page.evaluate("connectionJourneys().filter(t=>t.draw!==false).every(t=>['origin','destination'].every((side,i)=>{const c=city(t[side]);if(c.kind!=='airport')return true;const r=ROUTES[routeId(t)],p=r.points[i?r.points.length-1:0];return 111*Math.hypot(c.lat-p[0],(c.lon-p[1])*Math.cos(c.lat*Math.PI/180))<0.35}))"),'Airport transfer geometry must reach the displayed airport location'
+  inferred=page.evaluate("mapJourneys().find(t=>t.inferred&&t.origin==='Barcelona Airport (BCN)')")
+  page.evaluate("t=>{select(key(t),[t])}",inferred)
+  assert 'Jungtis pagal bendrą taisyklę' in page.locator('#details').inner_text()
+  page.evaluate("()=>{clearSelection()}")
   print('Checking surface coverage',flush=True)
   assert page.locator('#types input[value=car]').count()==1
   assert page.evaluate("parseJourneyDate('2001-07-').date==='2001-07' && parseJourneyDate('2012-').date==='2012'")

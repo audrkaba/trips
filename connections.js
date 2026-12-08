@@ -1,5 +1,5 @@
 ﻿// Physical places are separate from logical cities, so airport routing never moves a city's center.
-for(const place of JOURNEY_CONTEXT.locations){
+for(const place of [...JOURNEY_CONTEXT.locations,...AIRPORT_TRANSFERS.locations]){
  CITIES[place.name.toLowerCase()]={...place};
  const parent=CITIES[place.parent.toLowerCase()];
  const logical=CITY_PHOTO_NAMES[place.parent]||place.parent;
@@ -36,15 +36,41 @@ function connectionJourneys(source=trips){
    if(to===base.gateway)chain(true);
   }
  }
+ return [...result,...defaultAirportJourneys(source,result)];
+}
+function defaultAirportJourneys(source,explicit){
+ const result=[];
+ for(const t of source){
+  if(t.type!=='flight')continue;
+  for(const side of ['origin','destination']){
+   const airport=flightEndpoint(t,side),logical=photoCityName(t[side]);
+   if(city(airport)?.kind!=='airport')continue;
+   if(explicit.some(r=>r.date===t.date&&(side==='origin'?r.destination===airport:r.origin===airport)))continue;
+   const rule=AIRPORT_TRANSFERS.rules.find(r=>r.airport===airport);
+   const surface=source.find(r=>r.type!=='flight'&&r.date===t.date&&(side==='origin'?city(r.destination)?.name===airport:city(r.origin)?.name===airport));
+   if(surface&&!(surface.type==='train'&&rule?.accessSteps))continue;
+   const local=source.filter(r=>r.date===t.date&&[r.origin,r.destination].some(n=>photoCityName(n)===logical));
+   if(t.date.length===10&&local.every(r=>r.type==='flight')&&local.some(r=>photoCityName(r.origin)===logical)&&local.some(r=>photoCityName(r.destination)===logical)){
+    const endpoints=new Set(local.flatMap(r=>['origin','destination'].filter(s=>photoCityName(r[s])===logical).map(s=>flightEndpoint(r,s))));
+    if(endpoints.size===1)continue;
+   }
+   if(!rule)continue;
+   const start=t.date.length===4?t.date+'-01-01':t.date.length===7?t.date+'-01':t.date;
+   let steps=(rule.since&&start<rule.since?rule.beforeSteps:rule.steps)||rule.steps;
+   if(surface&&rule.accessSteps)steps=rule.accessSteps;
+   steps=side==='origin'?[...steps].reverse().map(r=>({...r,origin:r.destination,destination:r.origin})):steps;
+   steps.forEach((step,i)=>result.push({...step,date:t.date,datePrecision:t.datePrecision,connection:true,inferred:true,excludeFromAudit:true,source:rule.source,connectionId:'default-airport|'+contextTripKey(t)+'|'+side+'|'+i,relatedJourney:photoCityName(t.origin)+' → '+photoCityName(t.destination),locationNote:'Jungtis pridėta pagal jūsų taisyklę: oro uostas ↔ pagrindinė miesto stotis; traukinys / metro, kur yra jungtis, kitur autobusas. Tai bendroji prielaida, o ne atskirai patvirtintas šios kelionės pervežimas.'}));
+  }
+ }
  return result;
 }
 function mapJourneys(){const types=[...$('types').querySelectorAll('input:checked')].map(e=>e.value);return [...visible().map(mappedJourney),...connectionJourneys().filter(t=>t.draw!==false&&types.includes(t.type)&&(!$('year').value||t.date.startsWith($('year').value)))]}
-function visitJourneys(){return [...trips,...connectionJourneys()]}
+function visitJourneys(){return [...trips,...connectionJourneys().filter(t=>!t.inferred)]}
 function unresolvedAirports(){
  return trips.filter(t=>t.type==='flight'&&(!$('year').value||t.date.startsWith($('year').value))).flatMap(t=>['origin','destination'].filter(side=>city(flightEndpoint(t,side)).kind!=='airport').map(side=>({date:t.date,city:city(t[side]).name,route:photoCityName(t.origin)+' → '+photoCityName(t.destination)}))).filter((t,i,all)=>all.findIndex(x=>x.date===t.date&&x.city===t.city)===i);
 }
 function unresolvedTransfers(){
- const result=[];
+ const result=[],connections=connectionJourneys();
  for(const t of trips){
   if(t.type!=='flight'||($('year').value&&!t.date.startsWith($('year').value)))continue;
   for(const side of ['origin','destination']){
@@ -53,7 +79,8 @@ function unresolvedTransfers(){
    const local=trips.filter(r=>r.date===t.date&&[r.origin,r.destination].some(n=>photoCityName(n)===logical));
    const incoming=local.some(r=>photoCityName(r.destination)===logical),outgoing=local.some(r=>photoCityName(r.origin)===logical);
    if(incoming&&outgoing&&local.every(r=>r.type==='flight')){const endpoints=new Set(local.flatMap(r=>['origin','destination'].filter(s=>photoCityName(r[s])===logical).map(s=>flightEndpoint(r,s))));if(endpoints.size===1)continue;}
-   if(connectionJourneys().some(r=>r.date===t.date&&(side==='origin'?r.destination===airport:r.origin===airport)))continue;
+   if(trips.some(r=>r.type!=='flight'&&r.date===t.date&&(side==='origin'?city(r.destination)?.name===airport:city(r.origin)?.name===airport)))continue;
+   if(connections.some(r=>r.date===t.date&&(side==='origin'?r.destination===airport:r.origin===airport)))continue;
    const id=side+'|'+airport+'|'+t.date;if(result.some(r=>r.id===id))continue;
    result.push({id,date:t.date,airport,city:logical,side});
   }
@@ -62,13 +89,13 @@ function unresolvedTransfers(){
 }
 function connectionAudit(){
  const airports=unresolvedAirports(),transfers=unresolvedTransfers(),localStops=connectionJourneys().filter(t=>t.locationNote&&!t.excludeFromAudit&&(!$('year').value||t.date.startsWith($('year').value)));
- $('connectionAuditSummary').textContent='Oro uostai ir jungtys: patikslintini oro uostai – '+airports.length+' · pervežimai – '+(transfers.length+localStops.length);
- $('connectionAuditBody').innerHTML='<p>Patvirtintos oro uostų ir gyvenamosios vietos jungtys rodomos žemėlapyje. Kitoms kelionėms dar gali trūkti pervežimo atkarpų. Žemiau išvardytų miestų oro uostai nepasirinkti automatiškai; skrydžio galas ten kol kas žymi tik miestą.</p>'+airports.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.city)}</strong><span>${esc(t.route)} · oro uostas nepatikslintas</span></div>`).join('')+localStops.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.origin)} → ${esc(t.destination)}</strong><span>${esc(t.locationNote)}</span></div>`).join('')+'<h3>Patikslintini pervežimai</h3>'+transfers.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.airport)}</strong><span>${t.side==='destination'?'Iš oro uosto į tolimesnę kelionės vietą':'Iš viešnagės vietos į oro uostą'} · transportas ir tarpinės stotelės nepatikslinti</span></div>`).join('');
+ $('connectionAuditSummary').textContent='Oro uostai ir jungtys: nepatikslinti oro uostai – '+airports.length+' · trūkstamos jungtys – '+transfers.length+' · vietų tikslumo pastabos – '+localStops.length;
+ $('connectionAuditBody').innerHTML='<p>Oro uostų jungtys papildytos pagal jūsų taisyklę: į pagrindinę stotį ir iš jos atgal, traukiniu arba metro, o kur tokios jungties nėra — autobusu. Ankstesni konkretūs patikslinimai turi pirmenybę. Bendrąja taisykle pridėtos jungtys pažymėtos linijų aprašymuose; vien tik persėdimams tame pačiame oro uoste kelionė į miestą nepridedama. Pastabos dėl vietų tikslumo nereiškia trūkstamos jungties.</p>'+airports.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.city)}</strong><span>${esc(t.route)} · oro uostas nepatikslintas</span></div>`).join('')+localStops.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.origin)} → ${esc(t.destination)}</strong><span>${esc(t.locationNote)}</span></div>`).join('')+'<h3>Patikslintini pervežimai</h3>'+transfers.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.airport)}</strong><span>${t.side==='destination'?'Iš oro uosto į tolimesnę kelionės vietą':'Iš viešnagės vietos į oro uostą'} · transportas ir tarpinės stotelės nepatikslinti</span></div>`).join('');
 }
 
 function contextStatistics(rows,year){
  for(const t of connectionJourneys()){
-  if(year&&!t.date.startsWith(year))continue;
+  if(t.inferred||(year&&!t.date.startsWith(year)))continue;
   for(const name of [t.origin,t.destination]){
    if(city(name).kind==='airport')continue;
    const logical=photoCityName(name),r=rows.find(r=>r.country===countryOf(name));if(!r)continue;

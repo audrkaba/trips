@@ -142,3 +142,18 @@ The 2007 Vilnius?Paris return trip is confirmed as Charles de Gaulle (CDG) in bo
 2020-02-14 and 2025-05-12: user-confirmed OPO to Campanha by Metro do Porto before the train to Coimbra. Only arrivals are added; return airport transfer is not yet confirmed. OPO uses its terminal/Aeroporto metro stop rather than runway reference coordinates. Operator GTFS station anchors from https://dadosabertos.cm-porto.pt/en/dataset/horarios-paragens-e-rotas-metro-porto; rail geometry from OpenRailRouting all_tracks. Exact metro interchange is unspecified; no walking segment inside Campanha is invented.
 
 Lithuanian home-country cities (including Kaunas, Vilnius and their airports) have no visit counts, stay durations or unknown-departure warnings in the city panel. Arrival/departure records and existing gallery IDs remain available as travel records; country statistics continue to exclude Lithuania entirely.
+
+Airport station defaults (2026-12-08): the user requested all missing airport transfers to/from the main city station, preferring rail/metro and otherwise bus. airport_transfers.js stores station/terminal anchors, transport and source links. connections.js generates dated supplemental journeys from actual flight endpoints, skips same-airport same-day flight-only transit, and gives explicit historical transfers and original airport surface records precedence. The source 344 journeys, stay statistics and existing photo-gallery IDs are not changed by inferred transfers. Rule-based transfers are labeled as assumptions in route details and excluded from visit derivation and country enrichment.
+
+The user confirmed all Barcelona flights use BCN, Orlando MCO and Bucharest OTP. Dates matter: VNO trains begin October 2008, Bari airport rail 2013, Helsinki rail 2015, PisaMover 2017, Bologna Marconi Express November 2020, OTP rail December 2020. Thus the listed 2010 Bologna, 2012 Edinburgh and 2019 Bucharest transfers use buses. Luton 2018 retains the original airport-to-airport train record (routed from Parkway), adding its missing terminal bus to Parkway. Other Luton defaults connect Parkway to St Pancras; Gatwick defaults use Thameslink to the same St Pancras station. Shannon uses its main town-centre bus stop; Zagreb and Zadar use their main bus stations. Terminal/station coordinates are representative, not specific gates or exact pedestrian paths. Reviewed transport links are stored on each rule.
+
+Rebuild supplemental cached geometry after changing data/rules:
+```
+python export_connections.py ../temp/all-airport-connections.json
+python build_connections.py --journeys ../temp/all-airport-connections.json --workers 4
+python build_special_transfers.py
+python check_site.py
+```
+Use the shared diagnostic wrapper for these jobs. The exporter requires Playwright with Edge, already used for integration checks. At most four requests run concurrently; cache writes happen in one thread. Never publish temporary workbook files or diagnostic logs. The original builders without --journeys preserve cached inferred connections.
+
+PisaMover uses real OSM funicular guideway geometry from build_special_transfers.py because the general rail router snaps to an unrelated railway. Its map endpoints are the two actual PisaMover platforms; walking inside Pisa Centrale is not fabricated. CDG uses the already documented representative CDG1 station point for both flight and rail display to avoid a spurious map gap; actual terminal remains unspecified.

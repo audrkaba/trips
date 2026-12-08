@@ -477,14 +477,15 @@ window.JOURNEY_CONTEXT = {
     },
     {
       "name": "Paris - Charles de Gaulle (CDG)",
-      "lat": 49.00896,
-      "lon": 2.554117,
+      "lat": 49.0097,
+      "lon": 2.5613,
       "parent": "Paris",
       "kind": "airport",
       "iata": "CDG",
       "source": "https://ourairports.com/data/",
       "railLat": 49.0097,
-      "railLon": 2.5613
+      "railLon": 2.5613,
+      "coordinatePrecision": "representative CDG1 rail station; actual terminal unspecified"
     },
     {
       "name": "Paris - Chatelet-Les Halles",
@@ -532,6 +533,33 @@ window.JOURNEY_CONTEXT = {
       "parent": "Porto",
       "kind": "station",
       "source": "https://dadosabertos.cm-porto.pt/en/dataset/horarios-paragens-e-rotas-metro-porto"
+    },
+    {
+      "name": "Barcelona Airport (BCN)",
+      "parent": "Barcelona",
+      "kind": "airport",
+      "iata": "BCN",
+      "lat": 41.3041,
+      "lon": 2.0731,
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Orlando Airport (MCO)",
+      "parent": "Orlando",
+      "kind": "airport",
+      "iata": "MCO",
+      "lat": 28.4311,
+      "lon": -81.3081,
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Bucharest Airport (OTP)",
+      "parent": "Bucharest",
+      "kind": "airport",
+      "iata": "OTP",
+      "lat": 44.5711,
+      "lon": 26.0775,
+      "source": "https://ourairports.com/data/"
     }
   ],
   "airportDefaults": {
@@ -577,7 +605,10 @@ window.JOURNEY_CONTEXT = {
     "Cluj-Napoca": "Cluj-Napoca Airport (CLJ)",
     "Zadar": "Zadar Airport (ZAD)",
     "Tallinn": "Tallinn Airport (TLL)",
-    "Warsaw": "Warsaw - Chopin (WAW)"
+    "Warsaw": "Warsaw - Chopin (WAW)",
+    "Barcelona": "Barcelona Airport (BCN)",
+    "Orlando": "Orlando Airport (MCO)",
+    "Bucharest": "Bucharest Airport (OTP)"
   },
   "flightRules": [
     {
