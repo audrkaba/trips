@@ -11,7 +11,9 @@ function flightEndpoint(t,side){
  const from=city(t.origin).name,to=city(t.destination).name,name=side==='origin'?from:to;
  const specific=JOURNEY_CONTEXT.flightRules.find(r=>r.date===t.date&&r.origin===from&&r.destination===to);
  if(specific?.[side+'Location'])return specific[side+'Location'];
- const dated=JOURNEY_CONTEXT.datedAirports.find(r=>r.city===name&&t.date>=r.since);
+ const start=t.date.length===4?t.date+'-01-01':t.date.length===7?t.date+'-01':t.date;
+ const end=t.date.length===4?t.date+'-12-31':t.date.length===7?t.date+'-'+String(new Date(Date.UTC(Number(t.date.slice(0,4)),Number(t.date.slice(5,7)),0)).getUTCDate()).padStart(2,'0'):t.date;
+ const dated=JOURNEY_CONTEXT.datedAirports.find(r=>r.city===name&&start>=r.since&&(!r.until||end<=r.until));
  return dated?.location||JOURNEY_CONTEXT.airportDefaults[name]||name;
 }
 function mappedJourney(t){if(t.type!=='flight')return t;const notes=JOURNEY_CONTEXT.legs.filter(leg=>leg.draw===false&&leg.date===t.date&&leg.anchor&&leg.anchor.type===t.type&&leg.anchor.origin===city(t.origin).name&&leg.anchor.destination===city(t.destination).name).map(leg=>leg.locationNote);return {...t,origin:flightEndpoint(t,'origin'),destination:flightEndpoint(t,'destination'),sourceOrigin:t.origin,sourceDestination:t.destination,connectionNotes:notes}}

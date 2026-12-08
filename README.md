@@ -129,3 +129,6 @@ Geographic sources: [OurAirports data](https://ourairports.com/data/), [Hugh Low
 
 
 Confirmed follow-up: every Warsaw flight uses Chopin (WAW). The 2025-02-03 CRL bus ends at Brussels-Midi / Zuid, using the station location from the City of Brussels open-data record. The subsequent hotel location is intentionally omitted at the user's request. The 2025-02-05 taxi to BRU remains recorded as a note on the onward flight; it is not drawn from an invented hotel point or from Midi. These settled hotel details are excluded from the clarification queue.
+
+
+Istanbul flights are confirmed as IST throughout. The 2015 records use the physical Ataturk airport; 2023 and 2026 records use the new Istanbul Airport. Both retain the logical city `Istanbul`, keeping visit photo keys unchanged. Turkish Airlines [documents the relocation on 6 April 2019](https://blog.turkishairlines.com/en/mega-move-the-story-of-turkish-airlines-great-migration/). Rules leave the transition day and any partial period spanning that transition unresolved instead of guessing a terminal. Current airport coordinates come from the corresponding LTBA and LTFM records in OurAirports.

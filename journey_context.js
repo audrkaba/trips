@@ -453,6 +453,26 @@ window.JOURNEY_CONTEXT = {
       "parent": "Brussels",
       "kind": "station",
       "source": "https://opendata.bruxelles.be/explore/assets/gares-arrets-de-train-et-departs-temps-reel-treinstations-stopplaatsen-en-realtime-vertrekken/view/"
+    },
+    {
+      "name": "Istanbul - Ataturk (former IST)",
+      "lat": 40.971913,
+      "lon": 28.823714,
+      "parent": "Istanbul",
+      "kind": "airport",
+      "iata": "IST",
+      "icao": "LTBA",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Istanbul Airport (IST)",
+      "lat": 41.274874,
+      "lon": 28.732136,
+      "parent": "Istanbul",
+      "kind": "airport",
+      "iata": "IST",
+      "icao": "LTFM",
+      "source": "https://ourairports.com/data/"
     }
   ],
   "airportDefaults": {
@@ -531,6 +551,17 @@ window.JOURNEY_CONTEXT = {
       "city": "Berlin",
       "since": "2020-11-08",
       "location": "Berlin Airport (BER)"
+    },
+    {
+      "city": "Istanbul",
+      "since": "2019-04-07",
+      "location": "Istanbul Airport (IST)"
+    },
+    {
+      "city": "Istanbul",
+      "since": "0001-01-01",
+      "until": "2019-04-05",
+      "location": "Istanbul - Ataturk (former IST)"
     }
   ],
   "legs": [

@@ -103,6 +103,11 @@ try:
   assert page.evaluate("!unresolvedAirports().some(t=>t.city==='Brussels')")
   assert page.evaluate("TRIPS.filter(t=>t.type==='flight'&&[t.origin,t.destination].includes('Warsaw')).every(t=>city(flightEndpoint(t,t.origin==='Warsaw'?'origin':'destination')).iata==='WAW')")
   assert page.evaluate("!unresolvedAirports().some(t=>t.city==='Warsaw')")
+  assert page.evaluate("TRIPS.filter(t=>t.type==='flight'&&[t.origin,t.destination].some(n=>photoCityName(n)==='Istanbul')).every(t=>city(flightEndpoint(t,photoCityName(t.origin)==='Istanbul'?'origin':'destination')).icao===(t.date<'2019-04-06'?'LTBA':'LTFM'))")
+  assert page.evaluate("!unresolvedAirports().some(t=>t.city==='Istanbul')")
+  assert page.evaluate("photoCityName('Istanbul - Ataturk (former IST)')===photoCityName('Istanbul Airport (IST)')")
+  assert page.evaluate("flightEndpoint({origin:'Vilnius',destination:'Stambulas',date:'2019',type:'flight'},'destination')==='Istanbul' && flightEndpoint({origin:'Vilnius',destination:'Stambulas',date:'2019-04-06',type:'flight'},'destination')==='Istanbul'"),'A period spanning the relocation cannot be assigned to an airport automatically'
+
   assert page.evaluate("connectionJourneys().some(t=>t.date==='2025-02-03'&&t.type==='bus'&&t.destination==='Brussels-Midi / Zuid')")
   assert page.evaluate("!mapJourneys().some(t=>t.date==='2025-02-05'&&t.type==='car'&&t.destination==='Brussels - Zaventem (BRU)')"),'The hotel taxi must not be drawn from an invented city point'
   assert page.evaluate("mappedJourney(TRIPS.find(t=>t.origin==='Brussels'&&t.date==='2025-02-05')).connectionNotes.some(n=>n.includes('Taksi'))")
