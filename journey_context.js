@@ -481,7 +481,33 @@ window.JOURNEY_CONTEXT = {
       "parent": "Paris",
       "kind": "airport",
       "iata": "CDG",
-      "source": "https://ourairports.com/data/"
+      "source": "https://ourairports.com/data/",
+      "railLat": 49.0097,
+      "railLon": 2.5613
+    },
+    {
+      "name": "Paris - Chatelet-Les Halles",
+      "lat": 48.8619,
+      "lon": 2.3471,
+      "parent": "Paris",
+      "kind": "station",
+      "source": "https://www.ratp.fr/vos-lignes/metro/11"
+    },
+    {
+      "name": "Paris - Chatelet (Metro)",
+      "lat": 48.857631,
+      "lon": 2.348037,
+      "parent": "Paris",
+      "kind": "station",
+      "source": "https://www.ratp.fr/vos-lignes/metro/11"
+    },
+    {
+      "name": "Paris - Republique",
+      "lat": 48.867582,
+      "lon": 2.364031,
+      "parent": "Paris",
+      "kind": "station",
+      "source": "https://www.ratp.fr/vos-lignes/metro/11"
     }
   ],
   "airportDefaults": {
@@ -663,36 +689,74 @@ window.JOURNEY_CONTEXT = {
     {
       "date": "2007",
       "origin": "Paris - Charles de Gaulle (CDG)",
-      "destination": "Paris",
+      "destination": "Paris - Chatelet-Les Halles",
       "type": "train",
-      "mode": "RER / train",
+      "mode": "RER B",
       "anchor": {
         "type": "flight",
         "origin": "Vilnius",
         "destination": "Paris"
       },
-      "draw": false,
-      "locationNote": "2007 m. CDG jungtis traukiniu. Gyvenote Paris, République rajone. Tikėtina persėdimo vieta: Châtelet–Les Halles (prisimenama netiksliai); tolesnė atkarpa iki République ir oro uosto terminalas nepatikslinti. Tiksli geometrija kol kas nebraižoma.",
+      "draw": true,
+      "locationNote": "Traukinys CDG ir metro iki République patvirtinti. Persėdimas Châtelet–Les Halles tikėtinas; pėsčiųjų jungtis tarp RER ir metro nebraižoma. CDG terminalas nepatikslintas, RER geometrijai naudojamas orientacinis CDG1 stoties taškas.",
       "accommodationArea": "République",
       "possibleInterchange": "Châtelet–Les Halles",
-      "interchangeCertainty": "tentative"
+      "interchangeCertainty": "tentative",
+      "profile": "non_tgv"
     },
     {
       "date": "2007",
-      "origin": "Paris",
-      "destination": "Paris - Charles de Gaulle (CDG)",
+      "origin": "Paris - Chatelet (Metro)",
+      "destination": "Paris - Republique",
       "type": "train",
-      "mode": "RER / train",
+      "mode": "Metro 11",
+      "anchor": {
+        "type": "flight",
+        "origin": "Vilnius",
+        "destination": "Paris"
+      },
+      "draw": true,
+      "locationNote": "Traukinys CDG ir metro iki République patvirtinti. Persėdimas Châtelet–Les Halles tikėtinas; pėsčiųjų jungtis tarp RER ir metro nebraižoma. CDG terminalas nepatikslintas, RER geometrijai naudojamas orientacinis CDG1 stoties taškas.",
+      "accommodationArea": "République",
+      "possibleInterchange": "Châtelet–Les Halles",
+      "interchangeCertainty": "tentative",
+      "profile": "all_tracks"
+    },
+    {
+      "date": "2007",
+      "origin": "Paris - Republique",
+      "destination": "Paris - Chatelet (Metro)",
+      "type": "train",
+      "mode": "Metro 11",
       "anchor": {
         "type": "flight",
         "origin": "Paris",
         "destination": "Vilnius"
       },
-      "draw": false,
-      "locationNote": "2007 m. CDG jungtis traukiniu. Gyvenote Paris, République rajone. Tikėtina persėdimo vieta: Châtelet–Les Halles (prisimenama netiksliai); tolesnė atkarpa iki République ir oro uosto terminalas nepatikslinti. Tiksli geometrija kol kas nebraižoma.",
+      "draw": true,
+      "locationNote": "Traukinys CDG ir metro iki République patvirtinti. Persėdimas Châtelet–Les Halles tikėtinas; pėsčiųjų jungtis tarp RER ir metro nebraižoma. CDG terminalas nepatikslintas, RER geometrijai naudojamas orientacinis CDG1 stoties taškas.",
       "accommodationArea": "République",
       "possibleInterchange": "Châtelet–Les Halles",
-      "interchangeCertainty": "tentative"
+      "interchangeCertainty": "tentative",
+      "profile": "all_tracks"
+    },
+    {
+      "date": "2007",
+      "origin": "Paris - Chatelet-Les Halles",
+      "destination": "Paris - Charles de Gaulle (CDG)",
+      "type": "train",
+      "mode": "RER B",
+      "anchor": {
+        "type": "flight",
+        "origin": "Paris",
+        "destination": "Vilnius"
+      },
+      "draw": true,
+      "locationNote": "Traukinys CDG ir metro iki République patvirtinti. Persėdimas Châtelet–Les Halles tikėtinas; pėsčiųjų jungtis tarp RER ir metro nebraižoma. CDG terminalas nepatikslintas, RER geometrijai naudojamas orientacinis CDG1 stoties taškas.",
+      "accommodationArea": "République",
+      "possibleInterchange": "Châtelet–Les Halles",
+      "interchangeCertainty": "tentative",
+      "profile": "non_tgv"
     }
   ],
   "bases": [

@@ -122,6 +122,9 @@ try:
   page.locator('#year').select_option('')
 
   assert page.evaluate("connectionJourneys([{origin:'Rome',destination:'Milan',date:'2001-06-18',type:'bus'}]).length===0"),'An unrelated same-date record must not create invented airport transfers'
+  assert page.evaluate("connectionJourneys().filter(t=>t.date==='2007').length===4")
+  assert page.evaluate("mapJourneys().filter(t=>t.date==='2007'&&t.connection).every(t=>ROUTES[routeId(t)]?.points.length>2&&railRouteMatches(ROUTES[routeId(t)],t))"),'Paris RER and metro must have bundled track geometry'
+  assert page.evaluate("connectionJourneys().filter(t=>t.date==='2007'&&t.mode==='Metro 11').every(t=>t.profile==='all_tracks'&&t.interchangeCertainty==='tentative'&&ROUTES[routeId(t)].distanceKm>1&&ROUTES[routeId(t)].distanceKm<4)")
   print('Checking surface coverage',flush=True)
   assert page.locator('#types input[value=car]').count()==1
   assert page.evaluate("parseJourneyDate('2001-07-').date==='2001-07' && parseJourneyDate('2012-').date==='2012'")

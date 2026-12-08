@@ -21,14 +21,14 @@ def main():
   if routes.get(key,{}).get('itinerary')==names:continue
   kind=t['type']
   if kind=='train':
-   params=[('profile','non_tgv'),('points_encoded','false'),('instructions','false')]+[('point',str(locations[n]['lat'])+','+str(locations[n]['lon'])) for n in names]
+   params=[('profile',t.get('profile','non_tgv')),('points_encoded','false'),('instructions','false')]+[('point',str(locations[n].get('railLat',locations[n]['lat']))+','+str(locations[n].get('railLon',locations[n]['lon']))) for n in names]
    url='https://routing.openrailrouting.org/route?'+urllib.parse.urlencode(params)
   else:
-   profile='auto' if kind=='car' else 'bus';req={'locations':[{'lat':locations[n]['lat'],'lon':locations[n]['lon']} for n in names],'costing':profile,'costing_options':{profile:{'shortest':True,'disable_hierarchy_pruning':True,'exclude_ferries':True}},'units':'kilometers'}
+   profile='auto' if kind=='car' else 'bus';req={'locations':[{'lat':locations[n].get('railLat',locations[n]['lat']),'lon':locations[n].get('railLon',locations[n]['lon'])} for n in names],'costing':profile,'costing_options':{profile:{'shortest':True,'disable_hierarchy_pruning':True,'exclude_ferries':True}},'units':'kilometers'}
    url='https://valhalla1.openstreetmap.de/route?json='+urllib.parse.quote(json.dumps(req,separators=(',',':')))
   data=json.load(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':AGENT}),timeout=90))
   if kind=='train':
-   path=data['paths'][0];route={'points':[[lat,lon] for lon,lat,*rest in path['points']['coordinates']],'distanceKm':path['distance']/1000,'profile':'non_tgv','source':'OpenRailRouting / OpenStreetMap','pathId':key}
+   path=data['paths'][0];route={'points':[[lat,lon] for lon,lat,*rest in path['points']['coordinates']],'distanceKm':path['distance']/1000,'profile':t.get('profile','non_tgv'),'source':'OpenRailRouting / OpenStreetMap','pathId':key}
   else:
    trip=data['trip'];assert trip.get('status')==0 and not trip['summary']['has_ferry'];points=[]
    for leg in trip['legs']:
