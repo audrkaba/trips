@@ -43,6 +43,13 @@ try:
   assert page.locator('#gallery img').count()==0
   page.evaluate("() => {selectCity('Rome')}")
   assert page.locator('#gallery img').count()==1
+  for home_city in ['Kaunas','Vilnius','Vilnius Airport (VNO)','Kaunas Airport (KUN)']:
+   assert page.evaluate("name=>cityVisits(visitJourneys(),name).every(v=>v.home&&v.days===null&&!v.partial&&!/nežinomas|apsilankymas|[0-9]+ d\\./.test(cityVisitLabel(v)))",home_city),'Home cities must not have stay durations or unknown-departure warnings'
+   page.evaluate("name=>{selectCity(name)}",home_city)
+   assert 'neskaičiuojami' in page.locator('#hint').inner_text()
+   assert 'išvykimas nežinomas' not in page.locator('#details').inner_text()
+   assert 'Pasirinkite kelionės įrašą' in page.locator('#details').inner_text()
+  page.evaluate("()=>{selectCity('Rome')}")
   print('Checking separate visit galleries',flush=True)
   assert page.locator('#visitSelect option').count()>1
   first_visit=page.evaluate('selectedVisit')

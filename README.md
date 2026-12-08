@@ -140,3 +140,5 @@ The 2007 Vilnius?Paris return trip is confirmed as Charles de Gaulle (CDG) in bo
 2015 Kaunas-Hamburg bus in both directions: Warsaw, Frankfurt (Oder), Berlin. 2023 Berlin flight airport transfers are trains; Berlin Alexanderplatz is the user-confirmed city station in both directions.
 
 2020-02-14 and 2025-05-12: user-confirmed OPO to Campanha by Metro do Porto before the train to Coimbra. Only arrivals are added; return airport transfer is not yet confirmed. OPO uses its terminal/Aeroporto metro stop rather than runway reference coordinates. Operator GTFS station anchors from https://dadosabertos.cm-porto.pt/en/dataset/horarios-paragens-e-rotas-metro-porto; rail geometry from OpenRailRouting all_tracks. Exact metro interchange is unspecified; no walking segment inside Campanha is invented.
+
+Lithuanian home-country cities (including Kaunas, Vilnius and their airports) have no visit counts, stay durations or unknown-departure warnings in the city panel. Arrival/departure records and existing gallery IDs remain available as travel records; country statistics continue to exclude Lithuania entirely.
