@@ -473,6 +473,15 @@ window.JOURNEY_CONTEXT = {
       "iata": "IST",
       "icao": "LTFM",
       "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Paris - Charles de Gaulle (CDG)",
+      "lat": 49.00896,
+      "lon": 2.554117,
+      "parent": "Paris",
+      "kind": "airport",
+      "iata": "CDG",
+      "source": "https://ourairports.com/data/"
     }
   ],
   "airportDefaults": {
@@ -544,6 +553,18 @@ window.JOURNEY_CONTEXT = {
       "origin": "Brussels",
       "destination": "Kaunas",
       "originLocation": "Brussels - Charleroi (CRL)"
+    },
+    {
+      "date": "2007",
+      "origin": "Vilnius",
+      "destination": "Paris",
+      "destinationLocation": "Paris - Charles de Gaulle (CDG)"
+    },
+    {
+      "date": "2007",
+      "origin": "Paris",
+      "destination": "Vilnius",
+      "originLocation": "Paris - Charles de Gaulle (CDG)"
     }
   ],
   "datedAirports": [
@@ -638,6 +659,40 @@ window.JOURNEY_CONTEXT = {
       "locationNote": "Taksi į BRU iš viešbučio šiaurinėje Brussels dalyje. Viešbučio vieta vartotojo pageidavimu nepažymėta.",
       "draw": false,
       "excludeFromAudit": true
+    },
+    {
+      "date": "2007",
+      "origin": "Paris - Charles de Gaulle (CDG)",
+      "destination": "Paris",
+      "type": "train",
+      "mode": "RER / train",
+      "anchor": {
+        "type": "flight",
+        "origin": "Vilnius",
+        "destination": "Paris"
+      },
+      "draw": false,
+      "locationNote": "2007 m. CDG jungtis traukiniu. Gyvenote Paris, République rajone. Tikėtina persėdimo vieta: Châtelet–Les Halles (prisimenama netiksliai); tolesnė atkarpa iki République ir oro uosto terminalas nepatikslinti. Tiksli geometrija kol kas nebraižoma.",
+      "accommodationArea": "République",
+      "possibleInterchange": "Châtelet–Les Halles",
+      "interchangeCertainty": "tentative"
+    },
+    {
+      "date": "2007",
+      "origin": "Paris",
+      "destination": "Paris - Charles de Gaulle (CDG)",
+      "type": "train",
+      "mode": "RER / train",
+      "anchor": {
+        "type": "flight",
+        "origin": "Paris",
+        "destination": "Vilnius"
+      },
+      "draw": false,
+      "locationNote": "2007 m. CDG jungtis traukiniu. Gyvenote Paris, République rajone. Tikėtina persėdimo vieta: Châtelet–Les Halles (prisimenama netiksliai); tolesnė atkarpa iki République ir oro uosto terminalas nepatikslinti. Tiksli geometrija kol kas nebraižoma.",
+      "accommodationArea": "République",
+      "possibleInterchange": "Châtelet–Les Halles",
+      "interchangeCertainty": "tentative"
     }
   ],
   "bases": [

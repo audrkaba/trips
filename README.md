@@ -132,3 +132,7 @@ Confirmed follow-up: every Warsaw flight uses Chopin (WAW). The 2025-02-03 CRL b
 
 
 Istanbul flights are confirmed as IST throughout. The 2015 records use the physical Ataturk airport; 2023 and 2026 records use the new Istanbul Airport. Both retain the logical city `Istanbul`, keeping visit photo keys unchanged. Turkish Airlines [documents the relocation on 6 April 2019](https://blog.turkishairlines.com/en/mega-move-the-story-of-turkish-airlines-great-migration/). Rules leave the transition day and any partial period spanning that transition unresolved instead of guessing a terminal. Current airport coordinates come from the corresponding LTBA and LTFM records in OurAirports.
+
+The 2007 Vilnius?Paris return trip is confirmed as Charles de Gaulle (CDG) in both directions. The choice is specific to those 2007 records; future Paris flights require their own airport confirmation. The original year-only precision and confirmed five-day duration are retained.
+
+2007 Paris: confirmed accommodation district République and airport transfers by train in both directions. Châtelet–Les Halles is a tentative recollection, not a confirmed interchange. Transfer notes appear on flight details; exact ground geometry remains unresolved rather than inventing the onward metro route or CDG terminal.
