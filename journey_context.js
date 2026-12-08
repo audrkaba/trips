@@ -508,6 +508,21 @@ window.JOURNEY_CONTEXT = {
       "parent": "Paris",
       "kind": "station",
       "source": "https://www.ratp.fr/vos-lignes/metro/11"
+    },
+    {
+      "name": "Frankfurt (Oder)",
+      "lat": 52.3471,
+      "lon": 14.5506,
+      "parent": "Frankfurt (Oder)",
+      "kind": "city",
+      "country": "Germany"
+    },
+    {
+      "name": "Berlin Hauptbahnhof",
+      "lat": 52.52508,
+      "lon": 13.3694,
+      "parent": "Berlin",
+      "kind": "station"
     }
   ],
   "airportDefaults": {
@@ -757,6 +772,32 @@ window.JOURNEY_CONTEXT = {
       "possibleInterchange": "Châtelet–Les Halles",
       "interchangeCertainty": "tentative",
       "profile": "non_tgv"
+    },
+    {
+      "date": "2023-11-09",
+      "origin": "Berlin Airport (BER)",
+      "destination": "Berlin Hauptbahnhof",
+      "type": "train",
+      "anchor": {
+        "type": "flight",
+        "origin": "Vilnius",
+        "destination": "Berlin"
+      },
+      "locationNote": "Traukinys tarp BER ir Berlin centro patvirtintas. Centro stotis nepatikslinta; geometrijai naudojama orientacinė Berlin Hauptbahnhof stotis.",
+      "excludeFromAudit": false
+    },
+    {
+      "date": "2023-11-11",
+      "origin": "Berlin Hauptbahnhof",
+      "destination": "Berlin Airport (BER)",
+      "type": "train",
+      "anchor": {
+        "type": "flight",
+        "origin": "Berlin",
+        "destination": "Warsaw"
+      },
+      "locationNote": "Traukinys tarp BER ir Berlin centro patvirtintas. Centro stotis nepatikslinta; geometrijai naudojama orientacinė Berlin Hauptbahnhof stotis.",
+      "excludeFromAudit": false
     }
   ],
   "bases": [

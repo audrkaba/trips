@@ -14,6 +14,7 @@ window.ROAD_CONFIG = {
       "to": "Hamburg",
       "via": [
         "Warsaw",
+        "Frankfurt (Oder)",
         "Berlin"
       ]
     }

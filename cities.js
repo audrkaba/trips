@@ -871,6 +871,12 @@ const places = [
     23.4440652,
     "sestokus",
     "Šeštokai"
+  ],
+  [
+    "Frankfurt (Oder)",
+    52.3471,
+    14.5506,
+    "Frankfurt Oder"
   ]
 ];
 places.forEach(([name,lat,lon,...aliases])=>[name,...aliases].forEach(a=>CITIES[a.trim().toLowerCase()]={name,lat,lon}));

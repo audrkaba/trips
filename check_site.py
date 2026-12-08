@@ -176,7 +176,7 @@ try:
   page.evaluate("() => {lines.getLayers().find(l=>l.options.routeKey==='bus|Frankfurt - Hahn|Karlsruhe'&&l.options.opacity===0).fire('click')}")
   assert 'Mainz' in page.locator('#details').inner_text()
   assert page.evaluate("markers.getLayers().some(l=>l.getTooltip()?.getContent()==='Mainz')")
-  overrides=[({'origin':'Vilnius','destination':'Varsuva','type':'train'},['Vilnius','Kaunas','Sestokai','Warsaw']),({'origin':'Varsuva','destination':'Vilnius','type':'train'},['Warsaw','Sestokai','Kaunas','Vilnius']),({'origin':'Kaunas','destination':'Hamburg','type':'bus'},['Kaunas','Warsaw','Berlin','Hamburg']),({'origin':'Hamburg','destination':'Kaunas','type':'bus'},['Hamburg','Berlin','Warsaw','Kaunas'])]
+  overrides=[({'origin':'Vilnius','destination':'Varsuva','type':'train'},['Vilnius','Kaunas','Sestokai','Warsaw']),({'origin':'Varsuva','destination':'Vilnius','type':'train'},['Warsaw','Sestokai','Kaunas','Vilnius']),({'origin':'Kaunas','destination':'Hamburg','type':'bus'},['Kaunas','Warsaw','Frankfurt (Oder)','Berlin','Hamburg']),({'origin':'Hamburg','destination':'Kaunas','type':'bus'},['Hamburg','Berlin','Frankfurt (Oder)','Warsaw','Kaunas'])]
   for t,names in overrides:
    route=page.evaluate('t=>ROUTES[routeId(t)]',t)
    assert route['itinerary']==names
