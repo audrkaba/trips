@@ -112,3 +112,17 @@ Naples-Ischia sea paths use mapped OSM ways 179606503 and 287683499. Generic cit
 Patvirtintos trukmės, kai tikslios datos nežinomos, saugomos `country_config.js` masyve `STAY_CORRECTIONS`. 2007 m. Paris apsilankymui patvirtinta 5 dienų trukmė, birželio vidurys (apie 06-17–06-22); apytikslis datų intervalas nenaudojamas trukmei perskaičiuoti. Originalūs Excel datų įrašai neperrašomi išgalvotomis tiksliomis datomis.
 
 `STAY_GROUPS` susieja patvirtintas vienadienes išvykas su pagrindine viešnage. Strasbourg ir Basel priklauso Karlsruhe 2010-06-19–2010-07-20 viešnagei, San Marino – Bologna 2010-09-12–2010-10-10 viešnagei. Tikslios išvykų datos lieka nežinomos. Kadangi grįžtama tą pačią dieną, pagrindinės šalies kalendorinių dienų intervalas nenutrūksta; grįžimai į šalį neprideda papildomų dienų.
+
+## Physical airports and confirmed connections
+
+`journey_context.js` stores physical locations separately from logical cities, flight-specific airport choices, and user-confirmed supplementary connections. `connections.js` resolves map endpoints and expands the 2001 Hugh Lowe Farms / Mereworth base trips. The original 344 spreadsheet records and their photo visit IDs remain available. Taxi legs use the car color and are labelled “Taksi” in their details.
+
+Confirmed 2001 arrival: Heathrow → London Victoria by taxi, London Victoria → West Malling by train, West Malling → Hugh Lowe Farms by taxi. On 2001-10-20 the return was a single taxi from Hugh Lowe Farms to Heathrow. Journeys recorded as starting or ending at Maidstone in 2001 are connected to the farm via taxi to Mereworth and bus to Maidstone, in the corresponding direction. Their original month-only dates remain month-only.
+
+The 2022-09-10 Prague → Brussels → Kaunas connection uses CRL for both flights, following the user's final correction. On 2025-02-03 Kaunas → Brussels landed at CRL and continued by bus to Brussels; on 2025-02-05 a taxi connected Brussels to BRU before the onward flight to Warsaw.
+
+Run `python -X utf8 build_connections.py` to bundle confirmed road and railway geometries after changing connections. Run builders sequentially because they share `routes.js`. No routing API key is required. Airport and station points are representative public access locations, not confirmed individual gates, platforms or taxi pickup coordinates. The farm point represents the public contact-map location, not the user's exact accommodation.
+
+The “Oro uostai ir jungtys” section lists unresolved airport choices and ground transfers. An unresolved airport is not assigned arbitrarily: its flight endpoint still denotes the logical city and is explicitly listed for clarification. Same-city airport changes remain transfer questions. Connections are excluded from country arrival/day calculations, but confirmed surface stops are added to the country's city list and have their own visit photo galleries.
+
+Geographic sources: [OurAirports data](https://ourairports.com/data/), [Hugh Lowe Farms contact map and address](https://www.hughlowefarms.com/contact), [West Malling station](https://www.nationalrail.co.uk/stations/west-malling/). Road and railway shapes use the OpenStreetMap routing sources described above. Flight-airport choices and transport modes are based on the user's confirmations; unresolved multi-airport cities remain listed for review.

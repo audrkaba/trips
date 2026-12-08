@@ -1,0 +1,605 @@
+window.JOURNEY_CONTEXT = {
+  "locations": [
+    {
+      "name": "Vilnius Airport (VNO)",
+      "lat": 54.634102,
+      "lon": 25.285801,
+      "parent": "Vilnius",
+      "kind": "airport",
+      "iata": "VNO",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Kaunas Airport (KUN)",
+      "lat": 54.963965,
+      "lon": 24.08582,
+      "parent": "Kaunas",
+      "kind": "airport",
+      "iata": "KUN",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "London - Heathrow",
+      "lat": 51.47,
+      "lon": -0.4543,
+      "parent": "London - Heathrow",
+      "kind": "airport",
+      "iata": "LHR",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "London - Luton",
+      "lat": 51.874699,
+      "lon": -0.368333,
+      "parent": "London - Luton",
+      "kind": "airport",
+      "iata": "LTN",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "London - Gatwick",
+      "lat": 51.148744,
+      "lon": -0.185739,
+      "parent": "London - Gatwick",
+      "kind": "airport",
+      "iata": "LGW",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "London - Stansted",
+      "lat": 51.884998,
+      "lon": 0.235,
+      "parent": "London - Stansted",
+      "kind": "airport",
+      "iata": "STN",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Rome - Fiumicino",
+      "lat": 41.804532,
+      "lon": 12.251998,
+      "parent": "Rome - Fiumicino",
+      "kind": "airport",
+      "iata": "FCO",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Milan - Malpensa",
+      "lat": 45.6306,
+      "lon": 8.72811,
+      "parent": "Milan - Malpensa",
+      "kind": "airport",
+      "iata": "MXP",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Frankfurt Airport (FRA)",
+      "lat": 50.026706,
+      "lon": 8.55835,
+      "parent": "Frankfurt",
+      "kind": "airport",
+      "iata": "FRA",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Frankfurt - Hahn",
+      "lat": 49.946353,
+      "lon": 7.261734,
+      "parent": "Frankfurt - Hahn",
+      "kind": "airport",
+      "iata": "HHN",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Bologna Airport (BLQ)",
+      "lat": 44.5354,
+      "lon": 11.2887,
+      "parent": "Bologna",
+      "kind": "airport",
+      "iata": "BLQ",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Edinburgh Airport (EDI)",
+      "lat": 55.950145,
+      "lon": -3.372288,
+      "parent": "Edinburgh",
+      "kind": "airport",
+      "iata": "EDI",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Copenhagen Airport (CPH)",
+      "lat": 55.617900848389,
+      "lon": 12.656000137329,
+      "parent": "Copenhagen",
+      "kind": "airport",
+      "iata": "CPH",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Geneva Airport (GVA)",
+      "lat": 46.238098,
+      "lon": 6.10895,
+      "parent": "Geneva",
+      "kind": "airport",
+      "iata": "GVA",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Zagreb Airport (ZAG)",
+      "lat": 45.742901,
+      "lon": 16.0688,
+      "parent": "Zagreb",
+      "kind": "airport",
+      "iata": "ZAG",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Ankara Airport (ESB)",
+      "lat": 40.128101,
+      "lon": 32.995098,
+      "parent": "Ankara",
+      "kind": "airport",
+      "iata": "ESB",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Amsterdam Airport (AMS)",
+      "lat": 52.308601,
+      "lon": 4.76389,
+      "parent": "Amsterdam",
+      "kind": "airport",
+      "iata": "AMS",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Prague Airport (PRG)",
+      "lat": 50.100874,
+      "lon": 14.259911,
+      "parent": "Prague",
+      "kind": "airport",
+      "iata": "PRG",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Riga Airport (RIX)",
+      "lat": 56.920752,
+      "lon": 23.970711,
+      "parent": "Riga",
+      "kind": "airport",
+      "iata": "RIX",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Bari Airport (BRI)",
+      "lat": 41.138901,
+      "lon": 16.760599,
+      "parent": "Bari",
+      "kind": "airport",
+      "iata": "BRI",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Bergamo Airport (BGY)",
+      "lat": 45.669362,
+      "lon": 9.708851,
+      "parent": "Bergamo",
+      "kind": "airport",
+      "iata": "BGY",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Dublin Airport (DUB)",
+      "lat": 53.428713,
+      "lon": -6.262121,
+      "parent": "Dublin",
+      "kind": "airport",
+      "iata": "DUB",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Manchester Airport (MAN)",
+      "lat": 53.349375,
+      "lon": -2.279521,
+      "parent": "Manchester",
+      "kind": "airport",
+      "iata": "MAN",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Shannon Airport (SNN)",
+      "lat": 52.702,
+      "lon": -8.92482,
+      "parent": "Shannon",
+      "kind": "airport",
+      "iata": "SNN",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Bristol Airport (BRS)",
+      "lat": 51.382326,
+      "lon": -2.716453,
+      "parent": "Bristol",
+      "kind": "airport",
+      "iata": "BRS",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Vienna Airport (VIE)",
+      "lat": 48.110298,
+      "lon": 16.5697,
+      "parent": "Vienna",
+      "kind": "airport",
+      "iata": "VIE",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Zurich Airport (ZRH)",
+      "lat": 47.458056,
+      "lon": 8.548056,
+      "parent": "Zurich",
+      "kind": "airport",
+      "iata": "ZRH",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Porto Airport (OPO)",
+      "lat": 41.2481002808,
+      "lon": -8.68138980865,
+      "parent": "Porto",
+      "kind": "airport",
+      "iata": "OPO",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Cologne / Bonn",
+      "lat": 50.865898,
+      "lon": 7.14274,
+      "parent": "Cologne / Bonn",
+      "kind": "airport",
+      "iata": "CGN",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Helsinki Airport (HEL)",
+      "lat": 60.318363,
+      "lon": 24.963341,
+      "parent": "Helsinki",
+      "kind": "airport",
+      "iata": "HEL",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Wroclaw Airport (WRO)",
+      "lat": 51.103719,
+      "lon": 16.882096,
+      "parent": "Wroclaw",
+      "kind": "airport",
+      "iata": "WRO",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Baku Airport (GYD)",
+      "lat": 40.47278,
+      "lon": 50.050931,
+      "parent": "Baku",
+      "kind": "airport",
+      "iata": "GYD",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Lisbon Airport (LIS)",
+      "lat": 38.7813,
+      "lon": -9.13592,
+      "parent": "Lisbon",
+      "kind": "airport",
+      "iata": "LIS",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Mallorca - Palma Airport (PMI)",
+      "lat": 39.551701,
+      "lon": 2.73881,
+      "parent": "Mallorca - Palma",
+      "kind": "airport",
+      "iata": "PMI",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Malaga Airport (AGP)",
+      "lat": 36.678234,
+      "lon": -4.500208,
+      "parent": "Malaga",
+      "kind": "airport",
+      "iata": "AGP",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Naples Airport (NAP)",
+      "lat": 40.886002,
+      "lon": 14.2908,
+      "parent": "Naples",
+      "kind": "airport",
+      "iata": "NAP",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Pisa Airport (PSA)",
+      "lat": 43.683899,
+      "lon": 10.3927,
+      "parent": "Pisa",
+      "kind": "airport",
+      "iata": "PSA",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Palermo Airport (PMO)",
+      "lat": 38.175999,
+      "lon": 13.091,
+      "parent": "Palermo",
+      "kind": "airport",
+      "iata": "PMO",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Eindhoven Airport (EIN)",
+      "lat": 51.4500999451,
+      "lon": 5.37452983856,
+      "parent": "Eindhoven",
+      "kind": "airport",
+      "iata": "EIN",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Cluj-Napoca Airport (CLJ)",
+      "lat": 46.786042,
+      "lon": 23.685733,
+      "parent": "Cluj-Napoca",
+      "kind": "airport",
+      "iata": "CLJ",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Zadar Airport (ZAD)",
+      "lat": 44.096986,
+      "lon": 15.353565,
+      "parent": "Zadar",
+      "kind": "airport",
+      "iata": "ZAD",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Tallinn Airport (TLL)",
+      "lat": 59.413246,
+      "lon": 24.83264,
+      "parent": "Tallinn",
+      "kind": "airport",
+      "iata": "TLL",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Brussels - Charleroi (CRL)",
+      "lat": 50.4696,
+      "lon": 4.4715,
+      "parent": "Brussels",
+      "kind": "airport",
+      "iata": "CRL",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Brussels - Zaventem (BRU)",
+      "lat": 50.8971,
+      "lon": 4.4825,
+      "parent": "Brussels",
+      "kind": "airport",
+      "iata": "BRU",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Berlin Airport (BER)",
+      "lat": 52.361738,
+      "lon": 13.502341,
+      "parent": "Berlin",
+      "kind": "airport",
+      "iata": "BER",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "London Victoria",
+      "lat": 51.49521,
+      "lon": -0.14385,
+      "parent": "London",
+      "kind": "station"
+    },
+    {
+      "name": "West Malling",
+      "lat": 51.2921,
+      "lon": 0.4184,
+      "parent": "West Malling",
+      "country": "United Kingdom",
+      "kind": "station"
+    },
+    {
+      "name": "Hugh Lowe Farms",
+      "lat": 51.26161,
+      "lon": 0.3654889,
+      "parent": "Hugh Lowe Farms",
+      "country": "United Kingdom",
+      "kind": "base",
+      "source": "https://www.hughlowefarms.com/contact"
+    },
+    {
+      "name": "Mereworth",
+      "lat": 51.25718,
+      "lon": 0.38147,
+      "parent": "Mereworth",
+      "country": "United Kingdom",
+      "kind": "town"
+    }
+  ],
+  "airportDefaults": {
+    "Vilnius": "Vilnius Airport (VNO)",
+    "Kaunas": "Kaunas Airport (KUN)",
+    "London - Heathrow": "London - Heathrow",
+    "London - Luton": "London - Luton",
+    "London - Gatwick": "London - Gatwick",
+    "London - Stansted": "London - Stansted",
+    "Rome - Fiumicino": "Rome - Fiumicino",
+    "Milan - Malpensa": "Milan - Malpensa",
+    "Frankfurt": "Frankfurt Airport (FRA)",
+    "Frankfurt - Hahn": "Frankfurt - Hahn",
+    "Bologna": "Bologna Airport (BLQ)",
+    "Edinburgh": "Edinburgh Airport (EDI)",
+    "Copenhagen": "Copenhagen Airport (CPH)",
+    "Geneva": "Geneva Airport (GVA)",
+    "Zagreb": "Zagreb Airport (ZAG)",
+    "Ankara": "Ankara Airport (ESB)",
+    "Amsterdam": "Amsterdam Airport (AMS)",
+    "Prague": "Prague Airport (PRG)",
+    "Riga": "Riga Airport (RIX)",
+    "Bari": "Bari Airport (BRI)",
+    "Bergamo": "Bergamo Airport (BGY)",
+    "Dublin": "Dublin Airport (DUB)",
+    "Manchester": "Manchester Airport (MAN)",
+    "Shannon": "Shannon Airport (SNN)",
+    "Bristol": "Bristol Airport (BRS)",
+    "Vienna": "Vienna Airport (VIE)",
+    "Zurich": "Zurich Airport (ZRH)",
+    "Porto": "Porto Airport (OPO)",
+    "Cologne / Bonn": "Cologne / Bonn",
+    "Helsinki": "Helsinki Airport (HEL)",
+    "Wroclaw": "Wroclaw Airport (WRO)",
+    "Baku": "Baku Airport (GYD)",
+    "Lisbon": "Lisbon Airport (LIS)",
+    "Mallorca - Palma": "Mallorca - Palma Airport (PMI)",
+    "Malaga": "Malaga Airport (AGP)",
+    "Naples": "Naples Airport (NAP)",
+    "Pisa": "Pisa Airport (PSA)",
+    "Palermo": "Palermo Airport (PMO)",
+    "Eindhoven": "Eindhoven Airport (EIN)",
+    "Cluj-Napoca": "Cluj-Napoca Airport (CLJ)",
+    "Zadar": "Zadar Airport (ZAD)",
+    "Tallinn": "Tallinn Airport (TLL)"
+  },
+  "flightRules": [
+    {
+      "date": "2025-02-03",
+      "origin": "Kaunas",
+      "destination": "Brussels",
+      "destinationLocation": "Brussels - Charleroi (CRL)"
+    },
+    {
+      "date": "2025-02-05",
+      "origin": "Brussels",
+      "destination": "Warsaw",
+      "originLocation": "Brussels - Zaventem (BRU)"
+    },
+    {
+      "date": "2022-09-10",
+      "origin": "Prague",
+      "destination": "Brussels",
+      "destinationLocation": "Brussels - Charleroi (CRL)"
+    },
+    {
+      "date": "2022-09-10",
+      "origin": "Brussels",
+      "destination": "Kaunas",
+      "originLocation": "Brussels - Charleroi (CRL)"
+    }
+  ],
+  "datedAirports": [
+    {
+      "city": "Berlin",
+      "since": "2020-11-08",
+      "location": "Berlin Airport (BER)"
+    }
+  ],
+  "legs": [
+    {
+      "date": "2001-06-18",
+      "origin": "London - Heathrow",
+      "destination": "London Victoria",
+      "type": "car",
+      "mode": "Taksi",
+      "anchor": {
+        "type": "flight",
+        "origin": "Vilnius",
+        "destination": "London - Heathrow"
+      }
+    },
+    {
+      "date": "2001-06-18",
+      "origin": "London Victoria",
+      "destination": "West Malling",
+      "type": "train",
+      "anchor": {
+        "type": "flight",
+        "origin": "Vilnius",
+        "destination": "London - Heathrow"
+      }
+    },
+    {
+      "date": "2001-06-18",
+      "origin": "West Malling",
+      "destination": "Hugh Lowe Farms",
+      "type": "car",
+      "mode": "Taksi",
+      "anchor": {
+        "type": "flight",
+        "origin": "Vilnius",
+        "destination": "London - Heathrow"
+      }
+    },
+    {
+      "date": "2001-10-20",
+      "origin": "Hugh Lowe Farms",
+      "destination": "London - Heathrow",
+      "type": "car",
+      "mode": "Taksi",
+      "anchor": {
+        "type": "flight",
+        "origin": "London - Heathrow",
+        "destination": "Vilnius"
+      }
+    },
+    {
+      "date": "2025-02-03",
+      "origin": "Brussels - Charleroi (CRL)",
+      "destination": "Brussels",
+      "type": "bus",
+      "anchor": {
+        "type": "flight",
+        "origin": "Kaunas",
+        "destination": "Brussels"
+      },
+      "destinationPrecision": "city",
+      "locationNote": "Tiksli autobuso stotelė Brussels mieste dar nepatikslinta; rodomas orientacinis miesto taškas."
+    },
+    {
+      "date": "2025-02-05",
+      "origin": "Brussels",
+      "destination": "Brussels - Zaventem (BRU)",
+      "type": "car",
+      "mode": "Taksi",
+      "anchor": {
+        "type": "flight",
+        "origin": "Brussels",
+        "destination": "Warsaw"
+      },
+      "originPrecision": "city",
+      "locationNote": "Tiksli taksi paėmimo vieta Brussels mieste dar nepatikslinta; rodomas orientacinis miesto taškas."
+    }
+  ],
+  "bases": [
+    {
+      "year": "2001",
+      "gateway": "Maidstone",
+      "base": "Hugh Lowe Farms",
+      "via": "Mereworth",
+      "baseType": "car",
+      "baseMode": "Taksi",
+      "gatewayType": "bus"
+    }
+  ]
+};

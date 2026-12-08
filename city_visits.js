@@ -1,5 +1,5 @@
 ﻿// Visit IDs use the arrival record, never the position of a row in the spreadsheet.
-function cityVisitFingerprint(t){return [t.date,t.type,photoCityName(t.origin)+'>'+photoCityName(t.destination)].join('|')}
+function cityVisitFingerprint(t){return [t.date,t.type,photoCityName(t.origin)+'>'+photoCityName(t.destination)].join('|')+(t.connectionId?'|'+t.connectionId:'')}
 function cityVisits(source,name,year=''){
  const canonical=photoCityName(name),belongs=n=>photoCityName(n)===canonical;
  const arrivals=source.filter(t=>belongs(t.destination)&&!belongs(t.origin)).sort((a,b)=>a.date.localeCompare(b.date)||cityVisitFingerprint(a).localeCompare(cityVisitFingerprint(b)));

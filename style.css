@@ -3,3 +3,4 @@
 .visit-picker{display:block;font-weight:650;margin:18px 0 8px}.visit-picker select{display:block;width:100%;margin-top:8px;font-size:.85rem;min-width:0}.gallery-data{margin:18px 0;color:#527183}.gallery-data summary{cursor:pointer}.gallery-data code{display:block;overflow-wrap:anywhere;font-size:.75rem}
 
 aside{min-width:0}
+#connectionAudit{padding:18px 32px;background:#fff8e9;border-top:1px solid #e6dbbf}#connectionAudit summary{cursor:pointer;font-weight:650}#connectionAuditBody{max-height:420px;overflow:auto;font-size:.85rem}#connectionAuditBody .trip{padding:8px 0}@media(max-width:850px){#connectionAudit{padding:16px}}

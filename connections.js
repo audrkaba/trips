@@ -1,0 +1,78 @@
+﻿// Physical places are separate from logical cities, so airport routing never moves a city's center.
+for(const place of JOURNEY_CONTEXT.locations){
+ CITIES[place.name.toLowerCase()]={...place};
+ const parent=CITIES[place.parent.toLowerCase()];
+ const logical=CITY_PHOTO_NAMES[place.parent]||place.parent;
+ CITY_PHOTO_NAMES[place.name]=logical;
+ countryForPlace[place.name]=place.country||countryForPlace[parent?.name||place.parent];
+}
+function contextTripKey(t){return [t.type,t.date,photoCityName(t.origin),photoCityName(t.destination)].join('|')}
+function flightEndpoint(t,side){
+ const from=city(t.origin).name,to=city(t.destination).name,name=side==='origin'?from:to;
+ const specific=JOURNEY_CONTEXT.flightRules.find(r=>r.date===t.date&&r.origin===from&&r.destination===to);
+ if(specific?.[side+'Location'])return specific[side+'Location'];
+ const dated=JOURNEY_CONTEXT.datedAirports.find(r=>r.city===name&&t.date>=r.since);
+ return dated?.location||JOURNEY_CONTEXT.airportDefaults[name]||name;
+}
+function mappedJourney(t){if(t.type!=='flight')return t;return {...t,origin:flightEndpoint(t,'origin'),destination:flightEndpoint(t,'destination'),sourceOrigin:t.origin,sourceDestination:t.destination}}
+function connectionJourneys(source=trips){
+ const result=[];
+ for(const leg of JOURNEY_CONTEXT.legs){
+  if(!source.some(t=>t.date===leg.date&&(!leg.anchor||(t.type===leg.anchor.type&&city(t.origin).name===leg.anchor.origin&&city(t.destination).name===leg.anchor.destination))))continue;
+  result.push({...leg,datePrecision:leg.date.length===10?'day':leg.date.length===7?'month':'year',connection:true,connectionId:'fixed|'+[leg.date,leg.type,leg.origin,leg.destination].join('|')});
+ }
+ for(const base of JOURNEY_CONTEXT.bases){
+  for(const t of source){
+   if(!t.date.startsWith(base.year))continue;
+   const from=city(t.origin).name,to=city(t.destination).name;
+   const chain=(reverse)=>{
+    const nodes=reverse?[base.gateway,base.via,base.base]:[base.base,base.via,base.gateway];
+    const types=reverse?[base.gatewayType,base.baseType]:[base.baseType,base.gatewayType];
+    nodes.slice(0,-1).forEach((n,i)=>result.push({origin:n,destination:nodes[i+1],type:types[i],mode:types[i]===base.baseType?base.baseMode:undefined,date:t.date,datePrecision:t.datePrecision,connection:true,connectionId:'base|'+contextTripKey(t)+'|'+(reverse?'return':'out')+'|'+i,relatedJourney:from+' → '+to}));
+   };
+   if(from===base.gateway)chain(false);
+   if(to===base.gateway)chain(true);
+  }
+ }
+ return result;
+}
+function mapJourneys(){const types=[...$('types').querySelectorAll('input:checked')].map(e=>e.value);return [...visible().map(mappedJourney),...connectionJourneys().filter(t=>types.includes(t.type)&&(!$('year').value||t.date.startsWith($('year').value)))]}
+function visitJourneys(){return [...trips,...connectionJourneys()]}
+function unresolvedAirports(){
+ return trips.filter(t=>t.type==='flight'&&(!$('year').value||t.date.startsWith($('year').value))).flatMap(t=>['origin','destination'].filter(side=>city(flightEndpoint(t,side)).kind!=='airport').map(side=>({date:t.date,city:city(t[side]).name,route:photoCityName(t.origin)+' → '+photoCityName(t.destination)}))).filter((t,i,all)=>all.findIndex(x=>x.date===t.date&&x.city===t.city)===i);
+}
+function unresolvedTransfers(){
+ const result=[];
+ for(const t of trips){
+  if(t.type!=='flight'||($('year').value&&!t.date.startsWith($('year').value)))continue;
+  for(const side of ['origin','destination']){
+   const airport=flightEndpoint(t,side),location=city(airport),logical=photoCityName(t[side]);
+   if(location.kind!=='airport'||countryOf(t[side])==='Lithuania')continue;
+   const local=trips.filter(r=>r.date===t.date&&[r.origin,r.destination].some(n=>photoCityName(n)===logical));
+   const incoming=local.some(r=>photoCityName(r.destination)===logical),outgoing=local.some(r=>photoCityName(r.origin)===logical);
+   if(incoming&&outgoing&&local.every(r=>r.type==='flight')){const endpoints=new Set(local.flatMap(r=>['origin','destination'].filter(s=>photoCityName(r[s])===logical).map(s=>flightEndpoint(r,s))));if(endpoints.size===1)continue;}
+   if(connectionJourneys().some(r=>r.date===t.date&&(side==='origin'?r.destination===airport:r.origin===airport)))continue;
+   const id=side+'|'+airport+'|'+t.date;if(result.some(r=>r.id===id))continue;
+   result.push({id,date:t.date,airport,city:logical,side});
+  }
+ }
+ return result;
+}
+function connectionAudit(){
+ const airports=unresolvedAirports(),transfers=unresolvedTransfers(),localStops=connectionJourneys().filter(t=>t.locationNote&&(!$('year').value||t.date.startsWith($('year').value)));
+ $('connectionAuditSummary').textContent='Oro uostai ir jungtys: patikslintini oro uostai – '+airports.length+' · pervežimai – '+(transfers.length+localStops.length);
+ $('connectionAuditBody').innerHTML='<p>Patvirtintos oro uostų ir gyvenamosios vietos jungtys rodomos žemėlapyje. Kitoms kelionėms dar gali trūkti pervežimo atkarpų. Žemiau išvardytų miestų oro uostai nepasirinkti automatiškai; skrydžio galas ten kol kas žymi tik miestą.</p>'+airports.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.city)}</strong><span>${esc(t.route)} · oro uostas nepatikslintas</span></div>`).join('')+localStops.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.origin)} → ${esc(t.destination)}</strong><span>${esc(t.locationNote)}</span></div>`).join('')+'<h3>Patikslintini pervežimai</h3>'+transfers.map(t=>`<div class="trip"><strong>${esc(t.date)} · ${esc(t.airport)}</strong><span>${t.side==='destination'?'Iš oro uosto į tolimesnę kelionės vietą':'Iš viešnagės vietos į oro uostą'} · transportas ir tarpinės stotelės nepatikslinti</span></div>`).join('');
+}
+
+function contextStatistics(rows,year){
+ for(const t of connectionJourneys()){
+  if(year&&!t.date.startsWith(year))continue;
+  for(const name of [t.origin,t.destination]){
+   if(city(name).kind==='airport')continue;
+   const logical=photoCityName(name),r=rows.find(r=>r.country===countryOf(name));if(!r)continue;
+   if(!r.cities.includes(logical))r.cities.push(logical);
+   r.cities.sort();r.transit=r.transit.filter(n=>n!==logical);
+  }
+ }
+ return rows;
+}
