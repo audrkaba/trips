@@ -1,4 +1,4 @@
-﻿"""Bundle only user-confirmed supplementary connections; primary records stay unchanged."""
+"""Bundle only user-confirmed supplementary connections; primary records stay unchanged."""
 import json,time,urllib.request,urllib.parse
 from pathlib import Path
 from datetime import datetime,timezone
@@ -9,10 +9,13 @@ def read(name,prefix):return json.loads((ROOT/name).read_text(encoding='utf-8-si
 def main():
  config=read('journey_context.js','window.JOURNEY_CONTEXT = ');routes=read('routes.js','window.ROUTES = ')
  text=(ROOT/'cities.js').read_text(encoding='utf-8-sig');places=json.loads(text.split('const places = ',1)[1].split(';',1)[0]);locations={r[0]:{'lat':r[1],'lon':r[2]} for r in places};locations.update({r['name']:r for r in config['locations']})
- legs=list(config['legs'])
+ legs=[t for t in config['legs'] if t.get('draw') is not False]
  for b in config['bases']:
   for a,z,kind in [(b['base'],b['via'],b['baseType']),(b['via'],b['gateway'],b['gatewayType'])]:legs.extend([{'origin':a,'destination':z,'type':kind},{'origin':z,'destination':a,'type':kind}])
  pairs={t['type']+'|'+t['origin']+'|'+t['destination']:t for t in legs}
+ for key in list(routes):
+  if routes[key].get('connection') and key not in pairs:del routes[key]
+ (ROOT/'routes.js').write_text('window.ROUTES = '+json.dumps(routes,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf-8')
  for key,t in pairs.items():
   names=[t['origin'],t['destination']]
   if routes.get(key,{}).get('itinerary')==names:continue

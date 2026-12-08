@@ -436,6 +436,23 @@ window.JOURNEY_CONTEXT = {
       "parent": "Mereworth",
       "country": "United Kingdom",
       "kind": "town"
+    },
+    {
+      "name": "Warsaw - Chopin (WAW)",
+      "lat": 52.165699,
+      "lon": 20.9671,
+      "parent": "Warsaw",
+      "kind": "airport",
+      "iata": "WAW",
+      "source": "https://ourairports.com/data/"
+    },
+    {
+      "name": "Brussels-Midi / Zuid",
+      "lat": 50.8358008275,
+      "lon": 4.3360524665,
+      "parent": "Brussels",
+      "kind": "station",
+      "source": "https://opendata.bruxelles.be/explore/assets/gares-arrets-de-train-et-departs-temps-reel-treinstations-stopplaatsen-en-realtime-vertrekken/view/"
     }
   ],
   "airportDefaults": {
@@ -480,7 +497,8 @@ window.JOURNEY_CONTEXT = {
     "Eindhoven": "Eindhoven Airport (EIN)",
     "Cluj-Napoca": "Cluj-Napoca Airport (CLJ)",
     "Zadar": "Zadar Airport (ZAD)",
-    "Tallinn": "Tallinn Airport (TLL)"
+    "Tallinn": "Tallinn Airport (TLL)",
+    "Warsaw": "Warsaw - Chopin (WAW)"
   },
   "flightRules": [
     {
@@ -566,15 +584,13 @@ window.JOURNEY_CONTEXT = {
     {
       "date": "2025-02-03",
       "origin": "Brussels - Charleroi (CRL)",
-      "destination": "Brussels",
+      "destination": "Brussels-Midi / Zuid",
       "type": "bus",
       "anchor": {
         "type": "flight",
         "origin": "Kaunas",
         "destination": "Brussels"
-      },
-      "destinationPrecision": "city",
-      "locationNote": "Tiksli autobuso stotelė Brussels mieste dar nepatikslinta; rodomas orientacinis miesto taškas."
+      }
     },
     {
       "date": "2025-02-05",
@@ -587,8 +603,10 @@ window.JOURNEY_CONTEXT = {
         "origin": "Brussels",
         "destination": "Warsaw"
       },
-      "originPrecision": "city",
-      "locationNote": "Tiksli taksi paėmimo vieta Brussels mieste dar nepatikslinta; rodomas orientacinis miesto taškas."
+      "originPrecision": "not-shown-at-user-request",
+      "locationNote": "Taksi į BRU iš viešbučio šiaurinėje Brussels dalyje. Viešbučio vieta vartotojo pageidavimu nepažymėta.",
+      "draw": false,
+      "excludeFromAudit": true
     }
   ],
   "bases": [
