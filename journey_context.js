@@ -245,12 +245,13 @@ window.JOURNEY_CONTEXT = {
     },
     {
       "name": "Porto Airport (OPO)",
-      "lat": 41.2481002808,
-      "lon": -8.68138980865,
+      "lat": 41.237077,
+      "lon": -8.669442,
       "parent": "Porto",
       "kind": "airport",
       "iata": "OPO",
-      "source": "https://ourairports.com/data/"
+      "source": "https://dadosabertos.cm-porto.pt/en/dataset/horarios-paragens-e-rotas-metro-porto",
+      "coordinatePrecision": "terminal / Aeroporto metro station"
     },
     {
       "name": "Cologne / Bonn",
@@ -523,6 +524,14 @@ window.JOURNEY_CONTEXT = {
       "lon": 13.41105,
       "parent": "Berlin",
       "kind": "station"
+    },
+    {
+      "name": "Porto - Campanha",
+      "lat": 41.150537,
+      "lon": -8.586245,
+      "parent": "Porto",
+      "kind": "station",
+      "source": "https://dadosabertos.cm-porto.pt/en/dataset/horarios-paragens-e-rotas-metro-porto"
     }
   ],
   "airportDefaults": {
@@ -794,6 +803,36 @@ window.JOURNEY_CONTEXT = {
         "origin": "Berlin",
         "destination": "Warsaw"
       }
+    },
+    {
+      "date": "2020-02-14",
+      "origin": "Porto Airport (OPO)",
+      "destination": "Porto - Campanha",
+      "type": "train",
+      "mode": "Metro do Porto",
+      "profile": "all_tracks",
+      "anchor": {
+        "type": "flight",
+        "origin": "Frankfurt",
+        "destination": "Porto"
+      },
+      "locationNote": "Patvirtinta metro jungtis iki Campanhã, kur tęsta kelionė traukiniu į Coimbra. Konkretus persėdimas tarp metro linijų nepatikslintas; trasa atkurta pagal bėgius. Metro ir tolimojo traukinio platformos yra tame pačiame stočių komplekse.",
+      "excludeFromAudit": true
+    },
+    {
+      "date": "2025-05-12",
+      "origin": "Porto Airport (OPO)",
+      "destination": "Porto - Campanha",
+      "type": "train",
+      "mode": "Metro do Porto",
+      "profile": "all_tracks",
+      "anchor": {
+        "type": "flight",
+        "origin": "London - Stansted",
+        "destination": "Porto"
+      },
+      "locationNote": "Patvirtinta metro jungtis iki Campanhã, kur tęsta kelionė traukiniu į Coimbra. Konkretus persėdimas tarp metro linijų nepatikslintas; trasa atkurta pagal bėgius. Metro ir tolimojo traukinio platformos yra tame pačiame stočių komplekse.",
+      "excludeFromAudit": true
     }
   ],
   "bases": [

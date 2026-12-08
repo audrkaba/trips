@@ -125,6 +125,8 @@ try:
   assert page.evaluate("connectionJourneys().filter(t=>t.date==='2007').length===4")
   assert page.evaluate("mapJourneys().filter(t=>t.date==='2007'&&t.connection).every(t=>ROUTES[routeId(t)]?.points.length>2&&railRouteMatches(ROUTES[routeId(t)],t))"),'Paris RER and metro must have bundled track geometry'
   assert page.evaluate("connectionJourneys().filter(t=>t.date==='2007'&&t.mode==='Metro 11').every(t=>t.profile==='all_tracks'&&t.interchangeCertainty==='tentative'&&ROUTES[routeId(t)].distanceKm>1&&ROUTES[routeId(t)].distanceKm<4)")
+  assert page.evaluate("connectionJourneys().filter(t=>t.origin==='Porto Airport (OPO)'&&t.destination==='Porto - Campanha').map(t=>t.date).sort().join() === '2020-02-14,2025-05-12'"),'Both confirmed Porto arrivals must render their metro connection'
+  assert page.evaluate("mapJourneys().filter(t=>t.origin==='Porto Airport (OPO)'&&t.type==='train').every(t=>railRouteMatches(ROUTES[routeId(t)],t)&&ROUTES[routeId(t)].distanceKm>12&&ROUTES[routeId(t)].distanceKm<19)")
   print('Checking surface coverage',flush=True)
   assert page.locator('#types input[value=car]').count()==1
   assert page.evaluate("parseJourneyDate('2001-07-').date==='2001-07' && parseJourneyDate('2012-').date==='2012'")
