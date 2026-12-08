@@ -518,9 +518,9 @@ window.JOURNEY_CONTEXT = {
       "country": "Germany"
     },
     {
-      "name": "Berlin Hauptbahnhof",
-      "lat": 52.52508,
-      "lon": 13.3694,
+      "name": "Berlin Alexanderplatz",
+      "lat": 52.52156,
+      "lon": 13.41105,
       "parent": "Berlin",
       "kind": "station"
     }
@@ -776,28 +776,24 @@ window.JOURNEY_CONTEXT = {
     {
       "date": "2023-11-09",
       "origin": "Berlin Airport (BER)",
-      "destination": "Berlin Hauptbahnhof",
+      "destination": "Berlin Alexanderplatz",
       "type": "train",
       "anchor": {
         "type": "flight",
         "origin": "Vilnius",
         "destination": "Berlin"
-      },
-      "locationNote": "Traukinys tarp BER ir Berlin centro patvirtintas. Centro stotis nepatikslinta; geometrijai naudojama orientacinė Berlin Hauptbahnhof stotis.",
-      "excludeFromAudit": false
+      }
     },
     {
       "date": "2023-11-11",
-      "origin": "Berlin Hauptbahnhof",
+      "origin": "Berlin Alexanderplatz",
       "destination": "Berlin Airport (BER)",
       "type": "train",
       "anchor": {
         "type": "flight",
         "origin": "Berlin",
         "destination": "Warsaw"
-      },
-      "locationNote": "Traukinys tarp BER ir Berlin centro patvirtintas. Centro stotis nepatikslinta; geometrijai naudojama orientacinė Berlin Hauptbahnhof stotis.",
-      "excludeFromAudit": false
+      }
     }
   ],
   "bases": [
