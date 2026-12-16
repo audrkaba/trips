@@ -20,6 +20,11 @@ try:
   page.evaluate("() => {lines.getLayers()[1].fire('click')}")
   assert page.locator('#details .trip').count()>0
   assert page.locator('#galleryControls').is_hidden()
+  assert len(page.evaluate('TRIPS'))==356
+  assert page.evaluate("TRIPS.filter(t=>t.date==='2005-05-10'&&city(t.origin).name==='Orte'&&city(t.destination).name==='Rome'&&t.type==='train').length===1"),'Existing May 10 train must not be duplicated'
+  assert page.evaluate("['Sirmione','Vasanello','Vignanello','Viterbo'].every(n=>countryOf(n)==='Italy')")
+  assert page.evaluate("TRIPS.filter(t=>t.date==='2005-05-08').filter(t=>t.type==='train').length===2&&TRIPS.filter(t=>t.date==='2005-05-08').filter(t=>t.type==='bus').length===2")
+  assert page.evaluate("cityVisits(visitJourneys(),'Sirmione').some(v=>v.arrival.date==='2005-05-06'&&v.departure.date==='2005-05-06'&&v.days===1)")
   print('Checking transport distance and time totals',flush=True)
   assert page.locator('#transportBody tr').count()==5
   totals=page.evaluate("transportStatistics(mapJourneys(),transportSettings())")

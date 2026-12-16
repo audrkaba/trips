@@ -358,8 +358,8 @@ const places = [
   ],
   [
     "Orte",
-    42.46,
-    12.386
+    42.4426,
+    12.4076
   ],
   [
     "Brescia",
@@ -877,6 +877,29 @@ const places = [
     52.3471,
     14.5506,
     "Frankfurt Oder"
+  ],
+  [
+    "Sirmione",
+    45.4886,
+    10.6098,
+    "sirminione"
+  ],
+  [
+    "Vasanello",
+    42.4155,
+    12.3474,
+    "vasanelo"
+  ],
+  [
+    "Vignanello",
+    42.3834,
+    12.2785,
+    "vignanelo"
+  ],
+  [
+    "Viterbo",
+    42.4207,
+    12.1077
   ]
 ];
 places.forEach(([name,lat,lon,...aliases])=>[name,...aliases].forEach(a=>CITIES[a.trim().toLowerCase()]={name,lat,lon}));

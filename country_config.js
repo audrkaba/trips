@@ -2,7 +2,7 @@
 window.COUNTRY_PLACES = {
  'Lithuania':['Vilnius','Kaunas','Sestokai'],
  'United Kingdom':['London','London - Heathrow','London - Luton','London - Gatwick','London - Stansted','Edinburgh','Manchester','Bristol','Bath','Dover','Maidstone','Glasgow','Stirling','Linlithgow','Folkestone','Brighton','Tonbridge','Rochester','Blackness','Portobello','North Berwick','Tantallon Castle','Roslin'],
- 'Italy':['Rome - Fiumicino','Rome','Bologna','Bari','Bergamo','Milan - Malpensa','Milan','Naples','Pisa','Palermo','Orte','Brescia','Pavia','Catania','Florence','Verona','Modena','Ferrara','Comacchio','Ravenna','Rimini','Livorno','Lucca','Syracuse','Taormina','Ischia','Ercolano','Mount Vesuvius','Pompeii','Mount Etna','Torregaveta','Monte di Procida','Bacoli','Baia Castle','Pozzuoli','Porto Garibaldi','Salerno','Amalfi'],
+ 'Italy':['Sirmione','Vasanello','Vignanello','Viterbo','Rome - Fiumicino','Rome','Bologna','Bari','Bergamo','Milan - Malpensa','Milan','Naples','Pisa','Palermo','Orte','Brescia','Pavia','Catania','Florence','Verona','Modena','Ferrara','Comacchio','Ravenna','Rimini','Livorno','Lucca','Syracuse','Taormina','Ischia','Ercolano','Mount Vesuvius','Pompeii','Mount Etna','Torregaveta','Monte di Procida','Bacoli','Baia Castle','Pozzuoli','Porto Garibaldi','Salerno','Amalfi'],
  'Germany':['Frankfurt','Frankfurt - Hahn','Cologne / Bonn','Berlin','Karlsruhe','Hamburg','Heidelberg','Baden-Baden','Freiburg im Breisgau','Bretten','Mainz','Bastei','Travemunde','Lubeck','Bremen','Cuxhaven','Kiel','Schwerin'],
  'Spain':['Barcelona','Mallorca - Palma','Malaga','Cordoba','Caminito del Rey'],
  'Denmark':['Copenhagen'], 'Switzerland':['Geneva','Zurich','Winterthur','Basel'],
