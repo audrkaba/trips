@@ -20,6 +20,27 @@ try:
   page.evaluate("() => {lines.getLayers()[1].fire('click')}")
   assert page.locator('#details .trip').count()>0
   assert page.locator('#galleryControls').is_hidden()
+  print('Checking transport distance and time totals',flush=True)
+  assert page.locator('#transportBody tr').count()==5
+  totals=page.evaluate("transportStatistics(mapJourneys(),transportSettings())")
+  assert all(r['missing']==0 and r['distanceKm']>0 and r['hours']>0 for r in totals),totals
+  assert next(r for r in totals if r['type']=='flight')['count']==161
+  assert page.evaluate("Math.abs(geodesicKm([0,0],[0,90])-10007.557)<0.01")
+  assert page.evaluate("(()=>{const t=mapJourneys().find(t=>t.type==='bus'),one=transportStatistics([t])[0],two=transportStatistics([t,t])[0];return two.count===2&&Math.abs(two.distanceKm-2*one.distanceKm)<1e-8})()"),'Repeated journeys must be counted individually'
+  assert page.evaluate("transportStatistics([{type:'bus',origin:'Vilnius',destination:'Baku'}])[0].missing===1"),'Missing surface geometry must not be estimated by a straight line'
+  page.locator('#includeInferredTransfers').uncheck()
+  without=page.evaluate("transportStatistics(mapJourneys().filter(t=>!t.inferred),transportSettings())")
+  assert next(r for r in without if r['type']=='bus')['distanceKm']<next(r for r in totals if r['type']=='bus')['distanceKm']
+  assert next(r for r in without if r['type']=='flight')['distanceKm']==next(r for r in totals if r['type']=='flight')['distanceKm']
+  page.locator('#includeInferredTransfers').check()
+  page.locator('#transportModel summary').click()
+  page.locator('[data-transport-speed=bus]').fill('120')
+  faster=page.evaluate("transportStatistics(mapJourneys(),transportSettings()).find(r=>r.type==='bus')")
+  before=next(r for r in totals if r['type']=='bus')
+  assert abs(faster['hours']*2-before['hours'])<1e-7 and faster['distanceKm']==before['distanceKm']
+  page.locator('[data-transport-speed=bus]').fill('60')
+  page.locator('#transportModel summary').click()
+  page.locator('#transportStatistics').screenshot(path=str(root.parent/'temp'/'trips-transport-statistics-qa.png'))
   print('Checking country statistics and city galleries',flush=True)
   assert page.locator('#statisticsBody tr').count()>20
   assert page.evaluate("!travelStatistics(TRIPS).some(r=>r.country==='Lithuania')")
@@ -228,7 +249,9 @@ try:
   filtered_widths=page.evaluate("() => Object.fromEntries(lines.getLayers().filter(l=>l.options.opacity>0).map(l=>[l.options.routeKey,l.options.weight]))")
   assert all(w <= widths[k] for k,w in filtered_widths.items())
   assert any(w < widths[k] for k,w in filtered_widths.items()), 'Year filter should reduce repeated route widths'
+  assert page.evaluate("transportStatistics(mapJourneys()).find(r=>r.type==='flight').count===visible().filter(t=>t.type==='flight').length")
   page.locator('#types input[value=flight]').uncheck()
+  assert 'Skrydžiai' not in page.locator('#transportBody').inner_text()
   assert page.evaluate('visible().every(t=>t.type!=="flight")')
   page.set_viewport_size({'width':390,'height':844})
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
